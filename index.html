@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Ritual Cards Studio · 手机互动贺卡合集</title>
+  <meta name="description" content="5 套零依赖纯前端手机 H5 互动贺卡，打开即可定制内容并一键复制微信手机链接。" />
+  <meta property="og:title" content="Ritual Cards Studio · 手机互动贺卡合集" />
+  <meta property="og:description" content="点开即用：定制财神卡、整蛊红包、情侣刮刮券、长辈拜年卷轴、2027跨年贺卡。" />
+  <style>
+    :root {
+      --bg: #0c0a0f;
+      --bg-glow: #261217;
+      --card: rgba(255, 250, 240, 0.055);
+      --card-border: rgba(237, 208, 146, 0.22);
+      --gold: #edd092;
+      --gold-bright: #fff1cc;
+      --crimson: #b8292f;
+      --text: #fcf6ec;
+      --muted: rgba(252, 246, 236, 0.68);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(184, 41, 47, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 85% 18%, rgba(237, 208, 146, 0.14) 0%, transparent 40%),
+        linear-gradient(180deg, #130b0f 0%, var(--bg) 55%, #070609 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Serif SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 28px 16px calc(36px + var(--safe-b));
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+      padding: 18px 14px 20px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(237, 208, 146, 0.1), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--card-border);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(237, 208, 146, 0.35);
+      background: rgba(237, 208, 146, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 24px;
+      line-height: 1.3;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      position: relative;
+      border-radius: 18px;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      background: rgba(237, 208, 146, 0.14);
+      border: 1px solid rgba(237, 208, 146, 0.25);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.3;
+    }
+    .tag {
+      font-size: 11px;
+      color: var(--gold);
+      background: rgba(237, 208, 146, 0.1);
+      padding: 3px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      min-width: 116px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #f5d182, #c99235);
+      color: #241204;
+      box-shadow: 0 6px 18px rgba(201, 146, 53, 0.28);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .footer-note {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.7;
+      color: rgba(252, 246, 236, 0.5);
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(26px + var(--safe-b));
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(24, 20, 26, 0.94);
+      color: var(--gold-bright);
+      border: 1px solid rgba(237, 208, 146, 0.4);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+      white-space: nowrap;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="badge">Ritual Cards Studio</div>
+      <h1>手机互动贺卡合集</h1>
+      <p class="subtitle">纯静态 H5，微信点开即用。打开卡片自定义祝福后，可直接生成专属手机分享链接。</p>
+    </header>
+
+    <section class="list">
+      <article class="card">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <div class="icon">🧧</div>
+            <div class="card-title">2027 定制财神卡</div>
+          </div>
+          <span class="tag">互动抽奖</span>
+        </div>
+        <p class="desc">5 位财神自由定制，8 秒狂点接元宝、抽上上暴富签，支持一键保存护身符海报。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./2027-caishen-card/">打开卡片</a>
+          <button class="btn btn-ghost" type="button" data-copy="./2027-caishen-card/">复制手机链接</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <div class="icon">💥</div>
+            <div class="card-title">微信高仿整蛊大红包</div>
+          </div>
+          <span class="tag">朋友整蛊</span>
+        </div>
+        <p class="desc">高仿微信红包封面，闪现 ¥8,888 后 1 秒故障反转，颁发搞笑光荣证书与逃跑退回按钮。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./prank-redpacket-card/">打开卡片</a>
+          <button class="btn btn-ghost" type="button" data-copy="./prank-redpacket-card/">复制手机链接</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <div class="icon">💌</div>
+            <div class="card-title">情侣心动刮刮券</div>
+          </div>
+          <span class="tag">甜蜜日常</span>
+        </div>
+        <p class="desc">法式亚麻火漆信封开启，手指真实刮开玫瑰金箔涂层，签收专属特权纪念票根。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./couple-ritual-card/">打开卡片</a>
+          <button class="btn btn-ghost" type="button" data-copy="./couple-ritual-card/">复制手机链接</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <div class="icon">🏮</div>
+            <div class="card-title">长辈红金有声拜年帖</div>
+          </div>
+          <span class="tag">大字语音</span>
+        </div>
+        <p class="desc">支持标准 / 大字 / 特大老花镜三档切换，一键普通话语音朗读祝福，长辈操作零门槛。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./elder-greeting-card/">打开卡片</a>
+          <button class="btn btn-ghost" type="button" data-copy="./elder-greeting-card/">复制手机链接</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="card-title-wrap">
+            <div class="icon">✨</div>
+            <div class="card-title">2027 跨年异地情侣贺卡</div>
+          </div>
+          <span class="tag">双视角</span>
+        </div>
+        <p class="desc">双城星空孔明灯、伴乐回忆短片、火漆暗号与合契烟花。可进入工坊定制或直接体验成品。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./2027-newyear-couple-card/2027.html">进入制卡工坊</a>
+          <a class="btn btn-ghost" href="./2027-newyear-couple-card/%E6%94%B6%E4%BF%A1%E4%BA%BA%E6%95%88%E6%9E%9C%E9%A2%84%E8%A7%88-2027%E6%96%B0%E5%B9%B4%E8%B4%BA%E5%8D%A1.html">收信人预览(0730)</a>
+          <button class="btn btn-ghost" type="button" data-copy="./2027-newyear-couple-card/2027.html">复制工坊链接</button>
+        </div>
+      </article>
+    </section>
+
+    <p class="footer-note">
+      提示：部署到 Netlify 后，把任意一张卡片的 HTTPS 链接发到微信即可手机秒开。
+    </p>
+  </main>
+
+  <div class="toast" id="toast">已复制链接，可直接粘贴到微信发送</div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('toast');
+      var timer = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var rel = btn.getAttribute('data-copy');
+          var url = new URL(rel, window.location.href).href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              showToast('已复制手机链接，可粘贴发给微信好友');
+            }).catch(function () {
+              window.prompt('请长按复制链接：', url);
+            });
+          } else {
+            window.prompt('请长按复制链接：', url);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

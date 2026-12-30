@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>2027 定制财神 · 微信手机迎财互动帖</title>
+<meta name="description" content="专属定制 2027 丙午马年迎财帖：接元宝、抽上上暴富签、一键保存护身符海报。" />
+<meta property="og:title" content="2027 专属定制财神 · 请接你的开年大运" />
+<meta property="og:description" content="点击恭迎专属财神，8秒接元宝、抽上上暴富签！" />
+<style>
+:root {
+  --red-deep: #5d0a10;
+  --red-main: #9f141d;
+  --red-bright: #c91f28;
+  --gold: #f5d182;
+  --gold-bright: #fff1c2;
+  --gold-dark: #b88228;
+  --ink: #fff8eb;
+  --ink-muted: rgba(255, 244, 220, 0.78);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%; min-height: 100dvh; background: #1c0507; color: var(--ink);
+  font-family: "PingFang SC", "Noto Serif SC", "Songti SC", "Microsoft YaHei", sans-serif;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+.phone-shell {
+  position: relative; width: 100%; max-width: 440px; min-height: 100dvh; margin: 0 auto;
+  background: radial-gradient(circle at 50% 18%, #a71922 0%, #5c090f 56%, #2b0407 100%);
+  box-shadow: 0 0 60px rgba(0,0,0,0.75); overflow: hidden; display: flex; flex-direction: column;
+}
+#goldCanvas {
+  position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2;
+}
+.cloud-pattern {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0.14;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(245, 209, 130, 0.55) 0, transparent 42%),
+    radial-gradient(circle at 80% 75%, rgba(245, 209, 130, 0.45) 0, transparent 46%);
+}
+.top-nav {
+  position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+  padding: max(12px, env(safe-area-inset-top)) 14px 8px; gap: 8px;
+}
+.badge-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+  background: rgba(45, 6, 9, 0.78); border: 1px solid rgba(245, 209, 130, 0.45);
+  font-size: 11.5px; color: var(--gold-bright); letter-spacing: 0.06em;
+}
+.top-btns { display: flex; gap: 6px; }
+.mini-btn {
+  border: 1px solid rgba(245, 209, 130, 0.42); background: rgba(45, 6, 9, 0.8);
+  color: var(--gold-bright); border-radius: 999px; padding: 5px 11px; font-size: 11.5px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+}
+.mini-btn.gold { background: linear-gradient(135deg, #fbe29f, #d19633); color: #3a0b05; border: none; font-weight: 700; }
+
+.stage-wrap {
+  position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column;
+  padding: 6px 16px max(24px, env(safe-area-inset-bottom));
+}
+.hidden { display: none !important; }
+
+/* 财神主卡片 */
+.shrine-card {
+  position: relative; margin: auto 0; border-radius: 22px; padding: 20px 18px 22px;
+  background: linear-gradient(168deg, rgba(168, 22, 31, 0.94) 0%, rgba(102, 11, 18, 0.96) 100%);
+  border: 1.5px solid rgba(245, 209, 130, 0.65);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5), inset 0 0 0 5px rgba(245, 209, 130, 0.12);
+  text-align: center;
+}
+.shrine-card::before {
+  content: ""; position: absolute; inset: 8px; border-radius: 15px; pointer-events: none;
+  border: 1px solid rgba(245, 209, 130, 0.28);
+}
+.eyebrow {
+  font-size: 11px; letter-spacing: 0.26em; color: var(--gold); margin-bottom: 6px;
+}
+.main-title {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 24px; font-weight: 700; letter-spacing: 0.12em;
+  background: linear-gradient(180deg, #fffbe8, #f2c464); -webkit-background-clip: text; background-clip: text; color: transparent;
+  margin-bottom: 6px;
+}
+.sub-line {
+  font-size: 12.5px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 14px;
+}
+.deity-stage {
+  position: relative; width: 176px; height: 176px; margin: 4px auto 12px;
+  display: grid; place-items: center;
+}
+.deity-halo {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 138, 0.45) 0%, rgba(245, 180, 72, 0.12) 55%, transparent 72%);
+  animation: pulseHalo 3s ease-in-out infinite;
+}
+@keyframes pulseHalo { 0%,100% { transform: scale(0.95); opacity: 0.8; } 50% { transform: scale(1.06); opacity: 1; } }
+.deity-svg { position: relative; z-index: 2; width: 146px; height: 146px; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.4)); }
+.deity-tag {
+  display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+  background: rgba(255, 232, 168, 0.16); border: 1px solid rgba(245, 209, 130, 0.5); color: var(--gold-bright);
+  margin-bottom: 14px;
+}
+
+.cta-gold {
+  width: 100%; border: none; border-radius: 999px; padding: 13px 18px;
+  background: linear-gradient(135deg, #fff0ba 0%, #f1c35b 52%, #c98924 100%);
+  color: #460d07; font-size: 15.5px; font-weight: 800; letter-spacing: 0.1em;
+  cursor: pointer; box-shadow: 0 10px 26px rgba(241, 195, 91, 0.35);
+  transition: transform 0.15s ease;
+}
+.cta-gold:active { transform: scale(0.97); }
+.cta-ghost {
+  width: 100%; border: 1px solid rgba(245, 209, 130, 0.52); border-radius: 999px; padding: 11px 16px;
+  background: rgba(48, 6, 10, 0.65); color: var(--gold-bright); font-size: 13.5px; font-weight: 600;
+  cursor: pointer; margin-top: 9px;
+}
+
+/* 第 2 幕：狂点接元宝 */
+.game-hud {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  background: rgba(46, 5, 8, 0.72); border: 1px solid rgba(245, 209, 130, 0.4);
+  border-radius: 14px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px;
+}
+.game-hud strong { color: var(--gold-bright); font-size: 17px; }
+.ingot-tap-area {
+  position: relative; width: 184px; height: 184px; margin: 12px auto 16px;
+  border-radius: 50%; border: 2px dashed rgba(245, 209, 130, 0.55);
+  background: radial-gradient(circle, rgba(255, 215, 118, 0.28), rgba(120, 14, 20, 0.55));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; user-select: none; transition: transform 0.08s ease;
+}
+.ingot-tap-area:active { transform: scale(0.93); }
+.ingot-big { font-size: 62px; line-height: 1; }
+.ingot-tip { font-size: 12.5px; color: var(--gold-bright); margin-top: 8px; font-weight: 700; }
+.float-pop {
+  position: absolute; font-size: 15px; font-weight: 800; color: #fff0a8; pointer-events: none;
+  animation: popUp 0.65s ease-out forwards; text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+@keyframes popUp { from { opacity: 1; transform: translateY(0) scale(0.9); } to { opacity: 0; transform: translateY(-54px) scale(1.2); } }
+
+/* 第 3 幕：暴富灵签 + 祝福 + 符箓保存 */
+.fortune-slip {
+  background: linear-gradient(180deg, #fffaf0, #f7e6c4); color: #52130e;
+  border-radius: 14px; padding: 16px 14px; margin: 10px 0 14px;
+  border: 1.5px solid #d49c3a; text-align: left; position: relative;
+}
+.slip-rank {
+  display: inline-block; background: #a8141c; color: #ffe9a8; font-size: 11px; font-weight: 700;
+  padding: 2px 9px; border-radius: 4px; letter-spacing: 0.14em; margin-bottom: 6px;
+}
+.slip-verse {
+  font-family: "Noto Serif SC", "Songti SC", serif; font-size: 17px; font-weight: 700;
+  color: #8f1018; margin-bottom: 8px; letter-spacing: 0.06em;
+}
+.slip-msg {
+  font-size: 13.5px; line-height: 1.75; color: #472419; white-space: pre-wrap;
+  padding-top: 8px; border-top: 1px dashed rgba(168, 20, 28, 0.25);
+}
+.slip-sign { text-align: right; font-size: 12px; color: #8c5328; margin-top: 8px; font-weight: 600; }
+.poster-preview {
+  width: 100%; border-radius: 12px; border: 1px solid rgba(245, 209, 130, 0.55); margin-top: 10px; display: block;
+}
+
+/* 写信人定制底部抽屉 */
+.sheet-mask {
+  position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.65);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.sheet-box {
+  width: 100%; max-width: 440px; max-height: 86dvh; overflow-y: auto;
+  background: #23070a; border-top: 1.5px solid rgba(245, 209, 130, 0.55);
+  border-radius: 20px 20px 0 0; padding: 16px 16px max(20px, env(safe-area-inset-bottom));
+}
+.sheet-head {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+}
+.sheet-head h3 { font-size: 15.5px; color: var(--gold-bright); }
+.sheet-close {
+  border: none; background: rgba(255,255,255,0.12); color: #fff; width: 28px; height: 28px;
+  border-radius: 50%; font-size: 16px; cursor: pointer;
+}
+.deity-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+.deity-opt {
+  border: 1px solid rgba(245, 209, 130, 0.28); background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-muted); border-radius: 10px; padding: 7px 3px; font-size: 11px;
+  text-align: center; cursor: pointer;
+}
+.deity-opt.active { border-color: var(--gold); background: rgba(245, 209, 130, 0.22); color: var(--gold-bright); font-weight: 700; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.field { margin-bottom: 10px; text-align: left; }
+.field label { display: block; font-size: 11.5px; color: var(--gold); margin-bottom: 4px; }
+.field input, .field textarea, .field select {
+  width: 100%; border: 1px solid rgba(245, 209, 130, 0.34); background: rgba(255, 255, 255, 0.08);
+  color: #fff; border-radius: 10px; padding: 9px 10px; font-size: 13.5px; outline: none; font-family: inherit;
+}
+.preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.preset-chip {
+  border: 1px solid rgba(245, 209, 130, 0.35); background: rgba(255, 240, 190, 0.08);
+  color: var(--gold-bright); border-radius: 999px; padding: 4px 10px; font-size: 11.5px; cursor: pointer;
+}
+.share-box {
+  background: rgba(255, 232, 168, 0.1); border: 1px solid rgba(245, 209, 130, 0.35);
+  border-radius: 12px; padding: 10px; margin-top: 10px;
+}
+.share-box textarea {
+  width: 100%; background: rgba(0,0,0,0.35); color: #ffe9b0; border: none; border-radius: 8px;
+  padding: 8px; font-size: 11.5px; margin-bottom: 8px; resize: none;
+}
+.toast {
+  position: fixed; left: 50%; top: 56px; transform: translateX(-50%); z-index: 90;
+  background: rgba(24, 5, 7, 0.94); border: 1px solid var(--gold); color: var(--gold-bright);
+  padding: 8px 16px; border-radius: 999px; font-size: 12.5px; max-width: 88vw; text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="phone-shell">
+  <div class="cloud-pattern"></div>
+  <canvas id="goldCanvas"></canvas>
+
+  <header class="top-nav">
+    <div class="badge-pill" id="modeBadge">🏮 2027 定制财神</div>
+    <div class="top-btns">
+      <button class="mini-btn" id="btnSound" type="button">🔊 音效</button>
+      <button class="mini-btn gold" id="btnOpenEdit" type="button">✨ 定制送人</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <!-- 第 1 幕：迎财帖封面 -->
+    <section class="shrine-card" id="stage1">
+      <div class="eyebrow">2027 · 丁未岁启 · 专属迎财帖</div>
+      <h1 class="main-title" id="coverTitle">五路财神 · 奉旨赐财</h1>
+      <p class="sub-line" id="coverSub">想你的朋友 亲手为你请来 2027 专属财神，愿你新岁八方来财、暴富上岸！</p>
+
+      <div class="deity-stage">
+        <div class="deity-halo"></div>
+        <div id="deitySvgWrap"></div>
+      </div>
+
+      <div class="deity-tag" id="deityBlessTag">正财神赵公明 · 暴富招财</div>
+
+      <button class="cta-gold" id="btnWelcomeGod" type="button">🙏 焚香迎财神 · 开启暴富</button>
+      <button class="cta-ghost" id="btnQuickShare" type="button">💌 定制我的专属财神发微信</button>
+    </section>
+
+    <!-- 第 2 幕：8秒接元宝互动 -->
+    <section class="shrine-card hidden" id="stage2">
+      <div class="eyebrow">STEP 02 · 财源滚滚</div>
+      <h2 class="main-title" style="font-size:21px;">狂点聚宝盆 · 接住 2027 元宝</h2>
+      <p class="sub-line" style="margin-bottom:10px;">点得越快财运越旺，倒计时结束自动揭晓你的 2027 暴富上上签！</p>
+
+      <div class="game-hud">
+        <span>已接财运：<strong id="scoreText">¥ 0</strong></span>
+        <span>倒计时：<strong id="timerText">8s</strong></span>
+      </div>
+
+      <div class="ingot-tap-area" id="tapBowl">
+        <div class="ingot-big">🪙</div>
+        <div class="ingot-tip">猛戳接财！</div>
+      </div>
+
+      <button class="cta-ghost" id="btnSkipGame" type="button">直接开签领财神符 →</button>
+    </section>
+
+    <!-- 第 3 幕：暴富灵签 & 护身符海报 -->
+    <section class="shrine-card hidden" id="stage3">
+      <div class="eyebrow">2027 财神御批 · 灵签已成</div>
+      <h2 class="main-title" id="resultHeadline" style="font-size:22px;">恭喜接财 ¥ 88,888</h2>
+
+      <div class="fortune-slip">
+        <span class="slip-rank" id="slipRank">上上大吉签</span>
+        <div class="slip-verse" id="slipVerse">「东风吹暖黄金屋，岁启鸿运自然来」</div>
+        <div class="slip-msg" id="slipMsg"></div>
+        <div class="slip-sign" id="slipSign">—— 2027 财神派送人</div>
+      </div>
+
+      <button class="cta-gold" id="btnGenPoster" type="button">🧧 生成 2027 财神护身符海报</button>
+      <img id="posterImg" class="poster-preview hidden" alt="2027专属财神符" />
+      <button class="cta-ghost" id="btnDownloadPoster" type="button" style="display:none;">⬇️ 保存高清财神符发朋友圈</button>
+      <button class="cta-ghost" id="btnMakeMine" type="button">✨ 我也要定制财神发给朋友</button>
+    </section>
+  </main>
+</div>
+
+<!-- 手机底部定制抽屉 -->
+<div class="sheet-mask hidden" id="editSheet">
+  <div class="sheet-box">
+    <div class="sheet-head">
+      <h3>🧧 30秒定制专属财神发微信</h3>
+      <button class="sheet-close" id="btnCloseEdit" type="button">×</button>
+    </div>
+
+    <div class="field"><label>选择请哪一位财神</label></div>
+    <div class="deity-grid" id="deityPicker">
+      <button class="deity-opt active" data-id="zhao" type="button">💰<br/>正财神</button>
+      <button class="deity-opt" data-id="bigan" type="button">📜<br/>文财神</button>
+      <button class="deity-opt" data-id="guan" type="button">⚔️<br/>武财神</button>
+      <button class="deity-opt" data-id="koi" type="button">🎏<br/>偏财锦鲤</button>
+      <button class="deity-opt" data-id="cute" type="button">🐱<br/>招财萌神</button>
+    </div>
+
+    <div class="field-row">
+      <div class="field"><label>送给谁（称呼）</label><input id="inTo" type="text" maxlength="10" value="发财的你" /></div>
+      <div class="field"><label>你的署名</label><input id="inFrom" type="text" maxlength="10" value="好朋友" /></div>
+    </div>
+
+    <div class="field">
+      <label>专属暴富祝福（点击快捷词条或自由填写）</label>
+      <div class="preset-chips" id="presetChips">
+        <button class="preset-chip" type="button" data-m="2027 祝你暴富上岸、升职加薪，钱包鼓到合不上，所愿皆成真！">暴富加薪</button>
+        <button class="preset-chip" type="button" data-m="新的一年愿你生意兴隆通四海、财源茂盛达三江，客户排长队！">生意兴隆</button>
+        <button class="preset-chip" type="button" data-m="2027 考研/考公/求职一路绿灯，文财神保佑你逢考必过、offer 拿到手软！">上岸拿offer</button>
+        <button class="preset-chip" type="button" data-m="别卷了，2027 偏财神点名保佑你中大奖、抢大红包、躺着数钱！">朋友暴富梗</button>
+      </div>
+      <textarea id="inMsg" rows="3" maxlength="120"></textarea>
+    </div>
+
+    <button class="cta-gold" id="btnBuildLink" type="button">🔗 生成微信直发专属链接</button>
+
+    <div class="share-box hidden" id="shareBox">
+      <textarea id="shareUrlOut" rows="2" readonly></textarea>
+      <button class="cta-gold" id="btnCopyUrl" type="button" style="padding:10px;font-size:13.5px;">📋 复制链接发微信好友 / 群</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+(() => {
+  const DEITIES = {
+    zhao: { name: '正财神 · 赵公明', title: '五路财神 · 奉旨赐财', tag: '正财神赵公明 · 八方来财', verse: '「金元宝落千家户，正财滚滚入君门」', hat: '#d92128', robe: '#b8141c', icon: '元宝' },
+    bigan: { name: '文财神 · 比干', title: '文曲赐禄 · 升职上岸', tag: '文财神比干 · 加薪上岸', verse: '「紫气东来扶青云，加薪上岸两相宜」', hat: '#b8242c', robe: '#9e1922', icon: '如意' },
+    guan: { name: '武财神 · 关公', title: '忠义招财 · 生意兴隆', tag: '武财神关公 · 客似云来', verse: '「义薄云天招贵客，财源广进纳千祥」', hat: '#1d6b4a', robe: '#155438', icon: '令旗' },
+    koi: { name: '偏财神 · 金锦鲤', title: '锦鲤附体 · 横财连连', tag: '偏财锦鲤 · 抽奖必中', verse: '「锦鲤跃门开鸿运，偏财惊喜日日来」', hat: '#d9571e', robe: '#ba3b14', icon: '锦鲤' },
+    cute: { name: '招财萌神 · 金橘猫', title: '萌神送财 · 躺赢暴富', tag: '招财萌神 · 快乐数钱', verse: '「左手招财右手福，今年轻松变富豪」', hat: '#d98a1e', robe: '#b81c24', icon: '招财' }
+  };
+
+  const state = {
+    deity: 'zhao',
+    to: '发财的你',
+    from: '好朋友',
+    msg: '2027 祝你暴富上岸、升职加薪，钱包鼓到合不上，所愿皆成真！',
+    score: 0,
+    isRecipient: false,
+    soundOn: true
+  };
+
+  const $ = (id) => document.getElementById(id);
+  let toastTimer = null;
+  function showToast(txt) {
+    const t = $('toast'); t.textContent = txt; t.classList.remove('hidden');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+  }
+
+  // 轻量 WebAudio 喜庆金币音效（兼容手机点击解锁）
+  let actx = null;
+  function playCoinSound(high = false) {
+    if (!state.soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!actx) actx = new AC();
+      if (actx.state === 'suspended') actx.resume();
+      const now = actx.currentTime;
+      const notes = high ? [880, 1174.66, 1567.98] : [1046.5, 1318.5];
+      notes.forEach((f, idx) => {
+        const osc = actx.createOscillator(), g = actx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(f, now + idx * 0.055);
+        g.gain.setValueAtTime(0.001, now + idx * 0.055);
+        g.gain.linearRampToValueAtTime(0.09, now + idx * 0.055 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.28);
+        osc.connect(g).connect(actx.destination);
+        osc.start(now + idx * 0.055); osc.stop(now + idx * 0.055 + 0.3);
+      });
+    } catch {}
+  }
+
+  // 国潮烫金 SVG 财神插画
+  function renderDeitySvg(id) {
+    const d = DEITIES[id] || DEITIES.zhao;
+    return `
+      <svg class="deity-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff4bf"/><stop offset="55%" stop-color="#f2c15a"/><stop offset="100%" stop-color="#bd801e"/>
+          </linearGradient>
+        </defs>
+        <circle cx="80" cy="80" r="68" fill="rgba(255,220,130,0.12)" stroke="url(#gGold)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <!-- 官帽翅 -->
+        <rect x="22" y="42" width="116" height="10" rx="5" fill="url(#gGold)"/>
+        <path d="M52 46 Q80 18 108 46 Z" fill="${d.hat}" stroke="url(#gGold)" stroke-width="2.5"/>
+        <circle cx="80" cy="35" r="7" fill="url(#gGold)"/>
+        <!-- 脸部 -->
+        <circle cx="80" cy="70" r="24" fill="#ffe1c4" stroke="#d99a6c" stroke-width="1.5"/>
+        <!-- 笑眼与红晕 -->
+        <path d="M67 68 Q71 63 75 68" fill="none" stroke="#4a1c12" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M85 68 Q89 63 93 68" fill="none" stroke="#4a1c12" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="63" cy="75" r="4.2" fill="rgba(235,96,96,0.45)"/>
+        <circle cx="97" cy="75" r="4.2" fill="rgba(235,96,96,0.45)"/>
+        <path d="M73 79 Q80 85 87 79" fill="none" stroke="#8f181c" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- 官袍 -->
+        <path d="M40 138 Q46 96 80 94 Q114 96 120 138 Z" fill="${d.robe}" stroke="url(#gGold)" stroke-width="2.5"/>
+        <path d="M66 96 L80 112 L94 96" fill="none" stroke="url(#gGold)" stroke-width="3"/>
+        <!-- 大金元宝 -->
+        <path d="M54 114 Q80 128 106 114 L98 130 Q80 138 62 130 Z" fill="url(#gGold)" stroke="#8c550c" stroke-width="1.5"/>
+        <ellipse cx="80" cy="113" rx="14" ry="7" fill="#fff3bd" stroke="#b87c18" stroke-width="1.2"/>
+        <text x="80" y="127" text-anchor="middle" font-size="11" font-weight="800" fill="#7a1214">${d.icon}</text>
+      </svg>`;
+  }
+
+  // 轻量 30fps 金元宝/铜钱雨 Canvas（手机极致流畅不卡顿）
+  const cv = $('goldCanvas'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, frame = 0;
+  const coins = [];
+  function resize() {
+    W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
+  }
+  resize(); window.addEventListener('resize', resize);
+  for (let i = 0; i < 20; i++) {
+    coins.push({ x: Math.random() * W, y: Math.random() * H, r: 6 + Math.random() * 6, vy: 0.9 + Math.random() * 1.4, vx: (Math.random() - 0.5) * 0.5, rot: Math.random() * 6 });
+  }
+  function tick() {
+    frame++;
+    if (frame % 2 === 0) {
+      ctx.clearRect(0, 0, W, H);
+      coins.forEach((c) => {
+        c.y += c.vy; c.x += c.vx; c.rot += 0.04;
+        if (c.y > H + 20) { c.y = -20; c.x = Math.random() * W; }
+        ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot);
+        ctx.fillStyle = 'rgba(247, 206, 108, 0.72)';
+        ctx.beginPath(); ctx.arc(0, 0, c.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#750c12'; ctx.fillRect(-c.r * 0.3, -c.r * 0.3, c.r * 0.6, c.r * 0.6);
+        ctx.restore();
+      });
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  function encodeData(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = ''; bytes.forEach((b) => bin += String.fromCharCode(b));
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function decodeData(str) {
+    const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/'));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  function renderUI() {
+    const d = DEITIES[state.deity] || DEITIES.zhao;
+    $('coverTitle').textContent = d.title;
+    $('coverSub').textContent = `${state.from} 亲手为 ${state.to} 请来 2027 专属财神，愿你新岁八方来财、诸事顺遂！`;
+    $('deitySvgWrap').innerHTML = renderDeitySvg(state.deity);
+    $('deityBlessTag').textContent = d.tag;
+    $('slipVerse').textContent = d.verse;
+    $('slipMsg').textContent = state.msg;
+    $('slipSign').textContent = `—— 致 ${state.to} · ${state.from} 敬贺`;
+    $('modeBadge').textContent = state.isRecipient ? `🏮 ${state.from} 送你的财神` : '🏮 2027 定制财神';
+    $('btnQuickShare').style.display = state.isRecipient ? 'none' : 'block';
+    document.querySelectorAll('#deityPicker .deity-opt').forEach((el) => el.classList.toggle('active', el.dataset.id === state.deity));
+  }
+
+  // 第 2 幕：8秒接元宝
+  let gameTimer = null, leftSec = 8;
+  function startIngotGame() {
+    state.score = 0; leftSec = 8;
+    $('scoreText').textContent = '¥ 0';
+    $('timerText').textContent = '8s';
+    $('stage1').classList.add('hidden');
+    $('stage2').classList.remove('hidden');
+    playCoinSound(true);
+    clearInterval(gameTimer);
+    gameTimer = setInterval(() => {
+      leftSec--;
+      $('timerText').textContent = `${leftSec}s`;
+      if (leftSec <= 0) finishGame();
+    }, 1000);
+  }
+  function finishGame() {
+    clearInterval(gameTimer);
+    const finalAmt = Math.max(8888, state.score * 666 + 8888);
+    $('resultHeadline').textContent = `恭喜接财 ¥ ${finalAmt.toLocaleString('zh-CN')}`;
+    $('slipRank').textContent = finalAmt >= 30000 ? '天官赐福 · 暴富特吉签' : '2027 上上大吉签';
+    $('stage2').classList.add('hidden');
+    $('stage3').classList.remove('hidden');
+    playCoinSound(true);
+  }
+
+  $('btnWelcomeGod').addEventListener('click', startIngotGame);
+  $('btnSkipGame').addEventListener('click', finishGame);
+  $('tapBowl').addEventListener('click', (e) => {
+    state.score += 1;
+    $('scoreText').textContent = `¥ ${(state.score * 666).toLocaleString('zh-CN')}`;
+    playCoinSound(false);
+    const pop = document.createElement('span');
+    pop.className = 'float-pop';
+    pop.textContent = '+¥666';
+    const rect = $('tapBowl').getBoundingClientRect();
+    pop.style.left = `${(e.clientX || rect.left + 90) - rect.left - 24}px`;
+    pop.style.top = `${(e.clientY || rect.top + 80) - rect.top - 16}px`;
+    $('tapBowl').appendChild(pop);
+    setTimeout(() => pop.remove(), 650);
+  });
+
+  // 生成高清财神护身符 PNG 海报
+  $('btnGenPoster').addEventListener('click', () => {
+    const d = DEITIES[state.deity] || DEITIES.zhao;
+    const c = document.createElement('canvas'); c.width = 750; c.height = 1120;
+    const g = c.getContext('2d');
+    const bg = g.createLinearGradient(0, 0, 0, 1120);
+    bg.addColorStop(0, '#a6141d'); bg.addColorStop(0.55, '#6b0a10'); bg.addColorStop(1, '#330407');
+    g.fillStyle = bg; g.fillRect(0, 0, 750, 1120);
+    g.strokeStyle = '#f2c972'; g.lineWidth = 5; g.strokeRect(28, 28, 694, 1064);
+    g.strokeStyle = 'rgba(242,201,114,0.4)'; g.lineWidth = 2; g.strokeRect(42, 42, 666, 1036);
+    g.fillStyle = '#f7d688'; g.textAlign = 'center'; g.font = 'bold 26px "PingFang SC", sans-serif';
+    g.fillText('2027 · 专属暴富护身符', 375, 110);
+    g.fillStyle = '#fff5d1'; g.font = 'bold 54px "Songti SC", serif';
+    g.fillText(d.title, 375, 190);
+    g.fillStyle = 'rgba(255,224,142,0.18)'; g.beginPath(); g.arc(375, 390, 145, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#ffe599'; g.font = 'bold 126px serif'; g.fillText('財', 375, 435);
+    g.fillStyle = '#f5d182'; g.font = 'bold 34px "Songti SC", serif';
+    g.fillText($('resultHeadline').textContent, 375, 610);
+    g.fillStyle = '#fff8e8'; g.font = '28px "Songti SC", serif';
+    g.fillText(d.verse, 375, 680);
+    // 祝福语自动换行
+    g.fillStyle = 'rgba(255,244,220,0.92)'; g.font = '26px "PingFang SC", sans-serif';
+    const chars = state.msg.split(''); let line = '', y = 760;
+    chars.forEach((ch) => {
+      if (g.measureText(line + ch).width > 560) { g.fillText(line, 375, y); line = ch; y += 44; }
+      else line += ch;
+    });
+    if (line) g.fillText(line, 375, y);
+    g.fillStyle = '#f5d182'; g.font = 'bold 24px "PingFang SC", sans-serif';
+    g.fillText(`致 ${state.to} · 由 ${state.from} 亲手请财奉上`, 375, 1020);
+
+    const url = c.toDataURL('image/png');
+    $('posterImg').src = url; $('posterImg').classList.remove('hidden');
+    $('btnDownloadPoster').style.display = 'block';
+    $('btnDownloadPoster').onclick = () => {
+      const a = document.createElement('a'); a.href = url; a.download = `2027财神符-致${state.to}.png`; a.click();
+      showToast('已保存财神护身符，快发微信/朋友圈接财 🧧');
+    };
+    showToast('2027 专属财神符已生成，长按图片也可直接保存 🧧');
+  });
+
+  // 定制抽屉
+  const openEdit = () => {
+    $('inTo').value = state.to; $('inFrom').value = state.from; $('inMsg').value = state.msg;
+    $('shareBox').classList.add('hidden');
+    $('editSheet').classList.remove('hidden');
+  };
+  $('btnOpenEdit').addEventListener('click', openEdit);
+  $('btnQuickShare').addEventListener('click', openEdit);
+  $('btnMakeMine').addEventListener('click', () => { state.isRecipient = false; openEdit(); });
+  $('btnCloseEdit').addEventListener('click', () => $('editSheet').classList.add('hidden'));
+  $('deityPicker').addEventListener('click', (e) => {
+    const b = e.target.closest('.deity-opt'); if (!b) return;
+    state.deity = b.dataset.id; renderUI();
+  });
+  $('presetChips').addEventListener('click', (e) => {
+    const c = e.target.closest('.preset-chip'); if (!c) return;
+    $('inMsg').value = c.dataset.m; state.msg = c.dataset.m; renderUI();
+  });
+  $('btnBuildLink').addEventListener('click', () => {
+    state.to = $('inTo').value.trim() || '发财的你';
+    state.from = $('inFrom').value.trim() || '好朋友';
+    state.msg = $('inMsg').value.trim() || '2027 祝你暴富上岸！';
+    renderUI();
+    const base = window.location.href.split('?')[0].split('#')[0];
+    const url = `${base}?c=${encodeData({ d: state.deity, t: state.to, f: state.from, m: state.msg })}`;
+    $('shareUrlOut').value = url;
+    $('shareBox').classList.remove('hidden');
+    showToast('微信专属财神链接已生成 ✨');
+  });
+  $('btnCopyUrl').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('shareUrlOut').value); } catch { $('shareUrlOut').select(); document.execCommand('copy'); }
+    showToast('已复制！直接粘贴发微信好友或群里即可 🧧');
+  });
+  $('btnSound').addEventListener('click', () => {
+    state.soundOn = !state.soundOn;
+    $('btnSound').textContent = state.soundOn ? '🔊 音效' : '🔇 静音';
+  });
+
+  // 读取 URL 参数（收信人模式）
+  const raw = new URLSearchParams(window.location.search).get('c');
+  if (raw) {
+    try {
+      const p = decodeData(raw);
+      if (p.d && DEITIES[p.d]) state.deity = p.d;
+      if (p.t) state.to = p.t;
+      if (p.f) state.from = p.f;
+      if (p.m) state.msg = p.m;
+      state.isRecipient = true;
+    } catch {}
+  }
+  renderUI();
+})();
+</script>
+</body>
+</html>

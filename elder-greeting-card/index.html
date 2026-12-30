@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>福星高照 · 宫廷红金有声拜年卷轴</title>
+<meta name="description" content="专为长辈定制的大字红金宣纸有声拜年卷轴，一键听普通话语音祝福。" />
+<meta property="og:title" content="给长辈的一封大字有声拜年卷轴" />
+<meta property="og:description" content="字大清晰、点开就能听语音祝福，祝您岁岁安康！" />
+<style>
+:root{
+  --crimson:#9B1919;
+  --crimson-deep:#6E0F0F;
+  --gold:#C8922A;
+  --gold-bright:#F2C96B;
+  --paper:#FFF8EB;
+  --silk:#F5E5C8;
+  --ink:#2B1510;
+  --font-scale:1.06;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:#3D0808;color:var(--ink);font-family:"Songti SC","Kaiti SC","PingFang SC","Microsoft YaHei",serif;}
+
+/* Deep Cinnabar Velvet Stage with Auspicious Cloud Pattern */
+.app{
+  max-width:440px;margin:0 auto;min-height:100dvh;position:relative;overflow-x:hidden;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(205,40,40,.52),transparent 54%),
+    radial-gradient(circle at 50% 100%,rgba(140,22,22,.45),transparent 55%),
+    linear-gradient(180deg,#7B1414 0%,#4F0B0B 60%,#360707 100%);
+  padding:14px 12px calc(28px + var(--safe-b));
+}
+.app::before{
+  content:"";position:fixed;inset:0;max-width:440px;margin:0 auto;pointer-events:none;opacity:.08;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M12 40c0-8 7-14 16-14 5 0 9 2 12 5 3-3 7-5 12-5 9 0 16 6 16 14 0 6-5 10-12 10H24c-7 0-12-4-12-10z' fill='none' stroke='%23F6D379' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+/* Top control bar */
+.ctrl-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;position:relative;z-index:10;}
+.size-group{display:inline-flex;background:rgba(0,0,0,.32);border:1px solid rgba(242,201,107,.38);border-radius:999px;padding:3px;}
+.sz-btn{border:none;background:none;color:#FDE68A;font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer;}
+.sz-btn.active{background:linear-gradient(135deg,#F5C65D,#D4972B);color:#420C0C;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.sender-btns{display:flex;gap:6px;}
+.s-pill{border:1px solid rgba(242,201,107,.45);background:rgba(0,0,0,.3);color:#FEF3C7;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;}
+.s-pill.gold{background:linear-gradient(135deg,#F5C65D,#D4972B);color:#420C0C;border:none;}
+.hidden{display:none !important;}
+
+/* Physical Traditional Chinese Scroll (卷轴层次感) */
+.scroll-wrap{position:relative;z-index:5;padding:0 4px;}
+.roller{
+  height:22px;border-radius:11px;position:relative;z-index:4;
+  background:linear-gradient(180deg,#8B4A2B 0%,#5A2814 45%,#3A1609 100%);
+  box-shadow:0 8px 18px rgba(0,0,0,.48),inset 0 2px 3px rgba(255,215,165,.32);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.roller::before,.roller::after{
+  content:"";width:28px;height:26px;border-radius:6px;
+  background:linear-gradient(180deg,#FCE19A 0%,#C8922A 55%,#8E6114 100%);
+  box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 1px 2px rgba(255,255,255,.6);
+}
+.roller::before{margin-left:-4px;}
+.roller::after{margin-right:-4px;}
+
+/* Outer Brocade Silk Mat (锦绫装裱层) */
+.scroll-silk{
+  margin:-6px 10px;padding:10px;position:relative;z-index:2;
+  background:linear-gradient(180deg,#EFE0C2 0%,#F7ECD6 50%,#EAD6B2 100%);
+  box-shadow:0 22px 46px rgba(0,0,0,.45),inset 0 12px 18px -10px rgba(60,15,10,.35),inset 0 -12px 18px -10px rgba(60,15,10,.35);
+  border-left:2px solid rgba(200,146,42,.55);
+  border-right:2px solid rgba(200,146,42,.55);
+}
+
+/* Inner Xuan-Paper Scroll Core (宣纸芯层) */
+.scroll-paper{
+  background:var(--paper);
+  border:2px solid var(--gold);
+  box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5.5px rgba(155,25,25,.28),0 4px 14px rgba(90,35,20,.1);
+  border-radius:6px;
+  padding:22px 16px 24px;
+  position:relative;
+  overflow:hidden;
+}
+/* Paper grain */
+.scroll-paper::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23g)' opacity='0.14'/%3E%3C/svg%3E");
+}
+.corner-orn{position:absolute;width:30px;height:30px;pointer-events:none;opacity:.75;}
+.co-tl{top:8px;left:8px;}
+.co-tr{top:8px;right:8px;transform:scaleX(-1);}
+.co-bl{bottom:8px;left:8px;transform:scaleY(-1);}
+.co-br{bottom:8px;right:8px;transform:scale(-1);}
+
+/* Top Palace Lantern & Gilded Plaque */
+.emblem{text-align:center;position:relative;z-index:2;margin-bottom:14px;}
+.lantern-svg{width:66px;height:66px;display:inline-block;animation:sway 3.2s ease-in-out infinite;transform-origin:top center;filter:drop-shadow(0 6px 10px rgba(155,25,25,.25));}
+@keyframes sway{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}
+.plaque{
+  display:inline-block;margin-top:4px;padding:6px 20px;border-radius:999px;
+  background:linear-gradient(135deg,#B51F1F,#821111);
+  border:1.5px solid #EBC162;
+  box-shadow:0 6px 14px rgba(130,17,17,.26),inset 0 1px 0 rgba(255,235,180,.35);
+  color:#FFF4D2;font-size:calc(16px * var(--font-scale));font-weight:800;letter-spacing:4px;
+}
+
+/* Embossed Gold Voice Bar */
+.voice-btn{
+  width:100%;margin:16px 0 18px;position:relative;z-index:2;
+  border:2px solid #D4972B;
+  background:linear-gradient(180deg,#FFFDF5 0%,#FDEFC8 100%);
+  color:#853C08;border-radius:16px;padding:14px 16px;
+  font-size:calc(17.5px * var(--font-scale));font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;
+  box-shadow:0 8px 18px rgba(180,105,12,.16),inset 0 1px 0 #fff;
+  transition:transform .1s;
+}
+.voice-btn:active{transform:scale(.98);}
+.voice-btn.speaking{background:linear-gradient(135deg,#E69D26,#C27810);color:#fff;border-color:#9C5C08;}
+
+/* Elder-Friendly Clear Serif Content */
+.salutation{position:relative;z-index:2;font-size:calc(23px * var(--font-scale));font-weight:900;color:var(--crimson-deep);margin-bottom:12px;line-height:1.4;}
+.greeting-body{position:relative;z-index:2;font-size:calc(21px * var(--font-scale));line-height:1.88;color:var(--ink);font-weight:600;letter-spacing:.7px;white-space:pre-line;}
+.care-card{
+  position:relative;z-index:2;margin-top:16px;padding:13px 15px;border-radius:12px;
+  background:linear-gradient(135deg,#FFF2EE 0%,#FCE7E1 100%);
+  border:1px solid rgba(155,25,25,.18);border-left:5px solid var(--crimson);
+  font-size:calc(17px * var(--font-scale));color:#7C1414;font-weight:700;line-height:1.65;
+  box-shadow:0 4px 10px rgba(155,25,25,.06);
+}
+.sign-row{position:relative;z-index:2;margin-top:20px;display:flex;justify-content:flex-end;align-items:center;gap:10px;}
+.sign-text{text-align:right;}
+.sign-name{font-size:calc(19px * var(--font-scale));font-weight:900;color:var(--crimson);}
+.sign-date{font-size:calc(13.5px * var(--font-scale));color:#855422;margin-top:3px;font-weight:700;}
+.seal-chop{
+  width:38px;height:38px;border:2.5px solid #B91C1C;border-radius:5px;
+  color:#B91C1C;font-size:13px;font-weight:900;line-height:1.1;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  background:rgba(254,242,242,.6);flex-shrink:0;
+}
+
+/* Big Warm Acknowledgment Button */
+.ack-btn{
+  width:100%;margin-top:20px;position:relative;z-index:2;border:1.5px solid #F2C96B;border-radius:16px;padding:16px;
+  background:linear-gradient(135deg,#B91C1C 0%,#8B1212 100%);
+  color:#FFF9E6;font-size:calc(20px * var(--font-scale));font-weight:800;cursor:pointer;
+  box-shadow:0 12px 24px rgba(139,18,18,.34),inset 0 1px 0 rgba(255,230,170,.35);
+}
+.ack-btn.done{background:linear-gradient(135deg,#059669,#047857);border-color:#A7F3D0;}
+.ack-note{position:relative;z-index:2;margin-top:10px;text-align:center;font-size:calc(15.5px * var(--font-scale));color:#854D0E;font-weight:700;display:none;}
+.ack-note.show{display:block;}
+
+.sub-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;position:relative;z-index:5;padding:0 6px;}
+.sub-btn{border:1.5px solid rgba(242,201,107,.45);background:rgba(0,0,0,.26);color:#FEF3C7;border-radius:12px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;}
+
+#fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;}
+
+/* Drawer */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:80;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+.mask.open{opacity:1;pointer-events:auto;}
+.sheet{width:100%;max-width:440px;max-height:86dvh;overflow-y:auto;background:#FFFBF2;color:var(--ink);border-radius:22px 22px 0 0;padding:18px 16px calc(24px + var(--safe-b));transform:translateY(100%);transition:transform .24s ease;border-top:2px solid var(--gold);}
+.mask.open .sheet{transform:translateY(0);}
+.s-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.s-head h3{margin:0;font-size:16px;color:var(--crimson);}
+.s-close{background:none;border:none;color:#78350F;font-size:14px;cursor:pointer;}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.chip{background:#FEF3C7;color:#92400E;border:1px solid #F59E0B;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;}
+.field{margin-bottom:10px;}
+.field label{display:block;font-size:12.5px;color:#78350F;margin-bottom:4px;font-weight:700;}
+.field input,.field textarea{width:100%;border:1.5px solid #E5CFA8;border-radius:10px;padding:10px 11px;font-size:14px;color:var(--ink);background:#fff;font-family:inherit;}
+.field textarea{min-height:82px;resize:vertical;}
+.toast{position:fixed;top:62px;left:50%;transform:translateX(-50%);background:rgba(43,21,16,.92);color:#FEF3C7;padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<canvas id="fxCanvas"></canvas>
+
+<main class="app">
+  <div class="ctrl-bar">
+    <div class="size-group" aria-label="字号调节">
+      <button class="sz-btn" onclick="setScale(0.92,this)">标准</button>
+      <button class="sz-btn active" onclick="setScale(1.06,this)">大字</button>
+      <button class="sz-btn" onclick="setScale(1.22,this)">特大</button>
+    </div>
+    <div class="sender-btns" id="senderBtns">
+      <button class="s-pill" onclick="openSheet()">✏️ 改祝福</button>
+      <button class="s-pill gold" onclick="shareLink()">📤 发给长辈</button>
+    </div>
+  </div>
+
+  <!-- Physical Imperial Scroll -->
+  <section class="scroll-wrap">
+    <div class="roller"></div>
+    <div class="scroll-silk">
+      <article class="scroll-paper">
+        <!-- Traditional Chinese Huiwen Corner Ornaments -->
+        <svg class="corner-orn co-tl" viewBox="0 0 36 36" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M8 22V8H22M14 16V14H16" stroke="#C8922A" stroke-width="1.8" stroke-linecap="square"/></svg>
+        <svg class="corner-orn co-tr" viewBox="0 0 36 36" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M8 22V8H22M14 16V14H16" stroke="#C8922A" stroke-width="1.8" stroke-linecap="square"/></svg>
+        <svg class="corner-orn co-bl" viewBox="0 0 36 36" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M8 22V8H22M14 16V14H16" stroke="#C8922A" stroke-width="1.8" stroke-linecap="square"/></svg>
+        <svg class="corner-orn co-br" viewBox="0 0 36 36" fill="none"><path d="M2 30V6C2 3.8 3.8 2 6 2H30M8 22V8H22M14 16V14H16" stroke="#C8922A" stroke-width="1.8" stroke-linecap="square"/></svg>
+
+        <div class="emblem">
+          <svg class="lantern-svg" viewBox="0 0 64 64" fill="none">
+            <line x1="32" y1="2" x2="32" y2="11" stroke="#C8922A" stroke-width="3"/>
+            <rect x="23" y="10" width="18" height="5" rx="2" fill="#C8922A"/>
+            <ellipse cx="32" cy="30" rx="21" ry="16" fill="#C41E1E"/>
+            <ellipse cx="32" cy="30" rx="12" ry="16" stroke="#F5C65D" stroke-width="1.8" fill="none"/>
+            <rect x="23" y="44" width="18" height="5" rx="2" fill="#C8922A"/>
+            <line x1="27" y1="49" x2="26" y2="61" stroke="#C41E1E" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="32" y1="49" x2="32" y2="62" stroke="#D4972B" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="37" y1="49" x2="38" y2="61" stroke="#C41E1E" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="32" y="35" text-anchor="middle" fill="#FFF3C7" font-size="15" font-weight="900">福</text>
+          </svg>
+          <div><span class="plaque" id="vBanner">福星高照 · 阖家安康</span></div>
+        </div>
+
+        <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="voiceLabel">点我听语音祝福（普通话播报）</span>
+        </button>
+
+        <div class="salutation" id="vTo">敬爱的爷爷奶奶：</div>
+        <div class="greeting-body" id="vMsg">天冷了记得多添衣，晚上早点歇息。祝您新的一年身体健康、吃嘛嘛香、腿脚硬朗、天天笑口常开！</div>
+        <div class="care-card" id="vCare">🏮 晚辈记挂：过两天就拎着您爱吃的点心来看您，千万别忙活做太多菜！</div>
+
+        <div class="sign-row">
+          <div class="sign-text">
+            <div class="sign-name" id="vFrom">晚辈 小明 敬上</div>
+            <div class="sign-date">丙午吉年 · 顺遂安康</div>
+          </div>
+          <div class="seal-chop">吉祥<br>安康</div>
+        </div>
+
+        <button class="ack-btn" id="ackBtn" onclick="ackGreeting()">❤️ 收到晚辈的祝福啦</button>
+        <div class="ack-note" id="ackNote">🎉 已收下这份心意！祝您顺心如意、平安喜乐！</div>
+      </article>
+    </div>
+    <div class="roller"></div>
+  </section>
+
+  <div class="sub-actions">
+    <button class="sub-btn" onclick="savePoster()">🖼️ 保存高清祝福图</button>
+    <button class="sub-btn" onclick="openSheet()">🏮 我也写一封给长辈</button>
+  </div>
+</main>
+
+<!-- Customization Drawer -->
+<div class="mask" id="sheetMask" onclick="closeSheet()">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="s-head">
+      <h3>🏮 定制长辈拜年 / 问候卷轴</h3>
+      <button class="s-close" onclick="closeSheet()">关闭</button>
+    </div>
+    <div class="presets">
+      <button class="chip" onclick="applyPreset(0)">👴 给爷爷奶奶</button>
+      <button class="chip" onclick="applyPreset(1)">👨‍👩‍👧 给爸爸妈妈</button>
+      <button class="chip" onclick="applyPreset(2)">🏮 走亲访友通用</button>
+      <button class="chip" onclick="applyPreset(3)">🎂 长辈祝寿安康</button>
+    </div>
+    <div class="field"><label>横批吉语</label><input id="iBanner" maxlength="14"></div>
+    <div class="field"><label>长辈称呼</label><input id="iTo" maxlength="16"></div>
+    <div class="field"><label>暖心祝福正文（也会被语音朗读）</label><textarea id="iMsg" maxlength="140"></textarea></div>
+    <div class="field"><label>贴心叮嘱 / 拜访预告</label><input id="iCare" maxlength="50"></div>
+    <div class="field"><label>你的署名</label><input id="iFrom" maxlength="18"></div>
+    <button class="ack-btn" style="margin-top:8px;font-size:16px;padding:13px;" onclick="applyAndShare()">📤 保存并复制链接发到微信</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRESETS = [
+  {banner:'福星高照 · 阖家安康', to:'敬爱的爷爷奶奶', msg:'天冷了记得多添衣，晚上早点歇息。祝您新的一年身体健康、吃嘛嘛香、腿脚硬朗、天天笑口常开！', care:'过两天就拎着您爱吃的点心来看您，千万别忙活做太多菜！'},
+  {banner:'平安顺遂 · 岁月静好', to:'亲爱的爸爸妈妈', msg:'这一年您二老辛苦了！我在外面一切都好，别总操心我。新的一年希望你们少忙一点、多出去散散步，健健康康就是我最大的福气！', care:'已经买好回家的车票啦，回家给你们做好吃的！'},
+  {banner:'恭贺新禧 · 吉祥如意', to:'尊敬的叔叔阿姨', msg:'给您拜个早年！祝您和家人新的一年身体硬朗、万事顺心、财源广进、阖家幸福美满！', care:'改天登门给您拜年，祝全家天天开心！'},
+  {banner:'福如东海 · 寿比南山', to:'敬爱的寿星长辈', msg:'祝您松鹤长春、身体健康、笑口常开、福寿绵长！愿每一天都舒心自在、平安喜乐！', care:'晚辈备好了小小心意，祝您年年有今日，岁岁有今朝！'}
+];
+
+let state = {
+  banner: PRESETS[0].banner,
+  to: PRESETS[0].to,
+  msg: PRESETS[0].msg,
+  care: PRESETS[0].care,
+  from: '晚辈 小明'
+};
+let speaking = false;
+
+function b64Encode(obj){
+  return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64Decode(str){
+  let s = str.replace(/-/g,'+').replace(/_/g,'/');
+  while(s.length % 4) s += '=';
+  return JSON.parse(decodeURIComponent(escape(atob(s))));
+}
+
+function init(){
+  const c = new URLSearchParams(location.search).get('c');
+  if(c){
+    try{
+      state = {...state, ...b64Decode(c)};
+      document.getElementById('senderBtns').classList.add('hidden');
+    }catch(e){}
+  }
+  syncUI();
+}
+
+function syncUI(){
+  document.getElementById('vBanner').textContent = state.banner;
+  document.getElementById('vTo').textContent = state.to + '：';
+  document.getElementById('vMsg').textContent = state.msg;
+  document.getElementById('vCare').textContent = '🏮 晚辈记挂：' + state.care;
+  document.getElementById('vFrom').textContent = state.from + ' 敬上';
+  document.title = `给${state.to}的暖心祝福卷轴`;
+}
+
+function setScale(val, btn){
+  document.documentElement.style.setProperty('--font-scale', String(val));
+  document.querySelectorAll('.sz-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function toggleVoice(){
+  if(!('speechSynthesis' in window)){
+    showToast('当前浏览器暂不支持语音朗读，可点右上角用系统浏览器打开');
+    return;
+  }
+  const btn = document.getElementById('voiceBtn');
+  const lbl = document.getElementById('voiceLabel');
+  if(speaking){
+    window.speechSynthesis.cancel();
+    speaking = false;
+    btn.classList.remove('speaking');
+    lbl.textContent = '点我听语音祝福（普通话播报）';
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const fullText = `${state.to}，您好！${state.msg} ${state.care} ${state.from}敬上。`;
+  const u = new SpeechSynthesisUtterance(fullText);
+  u.lang = 'zh-CN'; u.rate = 0.85; u.pitch = 1.0;
+  u.onstart = ()=>{ speaking = true; btn.classList.add('speaking'); lbl.textContent = '正在为您朗读祝福…（点击停止）'; };
+  u.onend = u.onerror = ()=>{ speaking = false; btn.classList.remove('speaking'); lbl.textContent = '再听一遍语音祝福'; };
+  window.speechSynthesis.speak(u);
+}
+
+function ackGreeting(){
+  const btn = document.getElementById('ackBtn');
+  btn.classList.add('done');
+  btn.textContent = '✅ 已经收到啦，真高兴！';
+  document.getElementById('ackNote').classList.add('show');
+  if(navigator.vibrate) navigator.vibrate(40);
+  burstPetals(30);
+  showToast('已收下晚辈的暖心祝福！');
+}
+
+function burstPetals(count){
+  const cv = document.getElementById('fxCanvas');
+  const ctx = cv.getContext('2d');
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  const colors = ['#F5C65D','#FDE68A','#FCA5A5','#F59E0B'];
+  const ps = Array.from({length:count}, ()=>({
+    x: cv.width/2 + (Math.random()-0.5)*160,
+    y: cv.height*0.62,
+    vx: (Math.random()-0.5)*6,
+    vy: -Math.random()*8 - 2,
+    r: 4 + Math.random()*5,
+    c: colors[Math.floor(Math.random()*colors.length)],
+    life: 60
+  }));
+  let last = 0;
+  function tick(ts){
+    if(ts - last < 30){ requestAnimationFrame(tick); return; }
+    last = ts;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    let alive = false;
+    ps.forEach(p=>{
+      if(p.life <= 0) return;
+      alive = true;
+      p.x += p.vx; p.y += p.vy; p.vy += 0.2; p.life--;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, p.life/20);
+      ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r, p.r*0.6, p.life*0.1, 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    });
+    if(alive) requestAnimationFrame(tick);
+    else ctx.clearRect(0,0,cv.width,cv.height);
+  }
+  requestAnimationFrame(tick);
+}
+
+function savePoster(){
+  const c = document.createElement('canvas');
+  c.width = 750; c.height = 1080;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#6E0F0F'; ctx.fillRect(0,0,750,1080);
+  ctx.fillStyle = '#EFE0C2'; ctx.fillRect(28, 34, 694, 1012);
+  ctx.fillStyle = '#FFF8EB'; ctx.fillRect(46, 52, 658, 976);
+  ctx.strokeStyle = '#C8922A'; ctx.lineWidth = 6; ctx.strokeRect(46, 52, 658, 976);
+  ctx.strokeStyle = 'rgba(155,25,25,0.32)'; ctx.lineWidth = 2; ctx.strokeRect(64, 70, 622, 940);
+
+  ctx.fillStyle = '#9B1919'; ctx.textAlign = 'center';
+  ctx.font = '900 38px "Songti SC","PingFang SC",serif';
+  ctx.fillText(state.banner, 375, 152);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#6E0F0F';
+  ctx.font = '900 42px "Songti SC","PingFang SC",serif';
+  ctx.fillText(state.to + '：', 92, 252);
+  ctx.fillStyle = '#2B1510'; ctx.font = 'bold 36px "Songti SC","PingFang SC",serif';
+  const nextY = wrapLeft(ctx, state.msg, 92, 336, 566, 62);
+  ctx.fillStyle = '#8B1A1A'; ctx.font = 'bold 30px "PingFang SC",sans-serif';
+  wrapLeft(ctx, '🏮 ' + state.care, 92, Math.max(nextY + 46, 660), 566, 48);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#9B1919';
+  ctx.font = '900 36px "Songti SC","PingFang SC",serif';
+  ctx.fillText(state.from + ' 敬上', 654, 945);
+
+  const a = document.createElement('a');
+  a.href = c.toDataURL('image/png');
+  a.download = `暖心拜年卷轴_${state.to}.png`;
+  a.click();
+  showToast('高清大字祝福图已保存！');
+}
+function wrapLeft(ctx, text, x, y, maxW, lh){
+  let line = '', cy = y;
+  for(const ch of text){
+    if(ch === '\n'){ ctx.fillText(line, x, cy); line = ''; cy += lh; continue; }
+    if(ctx.measureText(line + ch).width > maxW && line){ ctx.fillText(line, x, cy); line = ch; cy += lh; }
+    else line += ch;
+  }
+  if(line){ ctx.fillText(line, x, cy); cy += lh; }
+  return cy;
+}
+
+function openSheet(){
+  document.getElementById('iBanner').value = state.banner;
+  document.getElementById('iTo').value = state.to;
+  document.getElementById('iMsg').value = state.msg;
+  document.getElementById('iCare').value = state.care;
+  document.getElementById('iFrom').value = state.from;
+  document.getElementById('sheetMask').classList.add('open');
+}
+function closeSheet(){ document.getElementById('sheetMask').classList.remove('open'); }
+function applyPreset(idx){
+  const p = PRESETS[idx];
+  document.getElementById('iBanner').value = p.banner;
+  document.getElementById('iTo').value = p.to;
+  document.getElementById('iMsg').value = p.msg;
+  document.getElementById('iCare').value = p.care;
+}
+function applyAndShare(){
+  state = {
+    banner: document.getElementById('iBanner').value.trim() || PRESETS[0].banner,
+    to: document.getElementById('iTo').value.trim() || '敬爱的长辈',
+    msg: document.getElementById('iMsg').value.trim() || PRESETS[0].msg,
+    care: document.getElementById('iCare').value.trim() || PRESETS[0].care,
+    from: document.getElementById('iFrom').value.trim() || '您的晚辈'
+  };
+  syncUI(); closeSheet(); shareLink();
+}
+function shareLink(){
+  const url = `${location.origin}${location.pathname}?c=${b64Encode(state)}`;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(()=>showToast('拜年卷轴链接已复制！直接发微信给长辈')).catch(()=>fallbackCopy(url));
+  } else fallbackCopy(url);
+}
+function fallbackCopy(txt){
+  const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); showToast('链接已复制！直接发微信给长辈'); }catch(e){ showToast('请复制浏览器地址栏链接'); }
+  document.body.removeChild(ta);
+}
+function showToast(m){
+  const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show');
+  clearTimeout(window._t); window._t = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+init();
+</script>
+</body>
+</html>

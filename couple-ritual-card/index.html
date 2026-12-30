@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Édition Privée · 今日份专属心动刮刮券</title>
+<meta name="description" content="一封只给你的法式火漆信笺，拆开刮出今日份专属偏爱特权券。" />
+<meta property="og:title" content="给你寄了一封法式火漆信笺 · 轻触拆开" />
+<meta property="og:description" content="里面藏着一张只属于你的玫瑰金箔特权刮刮券。" />
+<style>
+:root{
+  --bg-1:#FAF2EC;
+  --bg-2:#EFE0D9;
+  --bg-3:#E5CFC8;
+  --burgundy:#7E2B39;
+  --rose:#A84353;
+  --rose-soft:#F7E5E8;
+  --champagne:#C19664;
+  --champagne-hi:#E6C99E;
+  --ivory:#FFFDF9;
+  --ink:#2C1B1E;
+  --muted:#82696C;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:#E2CBC4;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Songti SC","Georgia",serif;overflow-x:hidden;}
+
+/* Haute Stationery Atmospheric Canvas */
+.app{
+  max-width:440px;margin:0 auto;min-height:100dvh;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 85% 8%,rgba(255,255,255,.78),transparent 48%),
+    radial-gradient(ellipse at 12% 92%,rgba(193,150,100,.28),transparent 52%),
+    linear-gradient(170deg,var(--bg-1) 0%,var(--bg-2) 55%,var(--bg-3) 100%);
+  padding:68px 18px calc(32px + var(--safe-b));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+/* Fine cotton paper texture */
+.app::before{
+  content:"";position:fixed;inset:0;max-width:440px;margin:0 auto;pointer-events:none;z-index:1;opacity:.38;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+}
+/* Subtle floating champagne dust */
+.dust{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(193,150,100,.45);pointer-events:none;z-index:1;animation:floatDust 7s ease-in-out infinite;}
+.d1{top:16%;left:14%;animation-delay:0s;}
+.d2{top:28%;right:16%;width:6px;height:6px;background:rgba(255,255,255,.75);animation-delay:1.8s;}
+.d3{bottom:24%;left:18%;width:5px;height:5px;animation-delay:3.2s;}
+.d4{bottom:18%;right:14%;animation-delay:4.5s;}
+@keyframes floatDust{0%,100%{transform:translateY(0);opacity:.35;}50%{transform:translateY(-16px);opacity:.85;}}
+
+.top-bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:412px;display:flex;justify-content:space-between;z-index:40;}
+.pill{border:1px solid rgba(168,67,83,.25);background:rgba(255,253,249,.9);color:var(--burgundy);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.4px;box-shadow:0 6px 16px rgba(95,48,54,.08);}
+.pill.solid{background:linear-gradient(135deg,#B84B5C,#822B39);color:#FFF9F7;border:none;box-shadow:0 8px 20px rgba(130,43,57,.28);}
+.hidden{display:none !important;}
+
+/* STAGE 1: Haute 3D Linen Envelope */
+.env-stage{width:100%;max-width:348px;position:relative;z-index:5;text-align:center;animation:fadeUp .6s cubic-bezier(.2,.9,.3,1);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.kicker{font-size:10.5px;letter-spacing:4px;color:var(--champagne);font-weight:700;margin-bottom:6px;text-transform:uppercase;}
+.kicker-cn{font-size:12px;letter-spacing:3px;color:var(--muted);margin-bottom:18px;}
+
+.env-box{position:relative;width:100%;height:336px;perspective:1100px;margin:0 auto;}
+.env-back{
+  position:absolute;inset:0;border-radius:20px;
+  background:linear-gradient(165deg,#FFFDFB 0%,#F4E4DC 100%);
+  border:1px solid rgba(193,150,100,.52);
+  box-shadow:0 28px 54px rgba(105,54,60,.18),0 6px 16px rgba(105,54,60,.08),inset 0 1px 0 rgba(255,255,255,.95);
+  overflow:hidden;
+}
+.env-letter{
+  position:absolute;left:16px;right:16px;top:20px;bottom:20px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFF9F4 100%);
+  border-radius:14px;border:1px solid rgba(193,150,100,.4);
+  box-shadow:0 8px 20px rgba(105,54,60,.07),inset 0 0 0 5px #FFFDFB,inset 0 0 0 6px rgba(193,150,100,.22);
+  padding:28px 20px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:transform .68s cubic-bezier(.2,.9,.3,1);z-index:2;
+}
+.env-box.opening .env-letter{transform:translateY(-68px);}
+.env-crest{width:34px;height:34px;margin-bottom:8px;opacity:.85;}
+.env-salute{font-size:10.5px;letter-spacing:3px;color:var(--champagne);font-weight:700;font-style:italic;}
+.env-name{font-size:29px;font-weight:700;color:var(--ink);margin:8px 0 8px;letter-spacing:2px;}
+.env-sub{font-size:12.5px;color:var(--muted);line-height:1.75;max-width:236px;font-family:-apple-system,"PingFang SC",sans-serif;}
+.env-from{margin-top:16px;font-size:12px;color:var(--burgundy);font-weight:600;padding-top:10px;border-top:1px solid rgba(193,150,100,.35);width:68%;letter-spacing:1px;}
+
+/* Lower diagonal envelope folds */
+.env-pocket{position:absolute;left:0;right:0;bottom:0;height:134px;z-index:3;pointer-events:none;border-radius:0 0 20px 20px;overflow:hidden;}
+.env-pocket::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(249,237,231,.97) 0%,#EED7CE 100%);
+  clip-path:polygon(0 28%,50% 0%,100% 28%,100% 100%,0 100%);
+  border-top:1px solid rgba(193,150,100,.4);
+}
+.env-flap{
+  position:absolute;top:0;left:0;right:0;height:146px;z-index:4;
+  transform-origin:top center;transition:transform .6s cubic-bezier(.4,0,.2,1);pointer-events:none;
+}
+.env-flap::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,#FAF0E9 0%,#ECD4CA 100%);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  filter:drop-shadow(0 8px 12px rgba(105,54,60,.15));
+}
+.env-box.opening .env-flap{transform:rotateX(-176deg);z-index:1;}
+
+/* Luxury Metallic-Sheen Wax Seal */
+.wax-seal{
+  position:absolute;left:50%;top:146px;transform:translate(-50%,-50%);z-index:6;
+  width:86px;height:86px;border-radius:50%;border:none;cursor:pointer;overflow:hidden;
+  background:radial-gradient(circle at 30% 26%,#D97685 0%,#A3394A 58%,#6B1C29 100%);
+  box-shadow:0 14px 28px rgba(107,28,41,.4),0 0 0 5px rgba(163,57,74,.18),inset 0 2px 6px rgba(255,224,228,.55),inset 0 -4px 8px rgba(58,10,18,.5);
+  color:#FFF6F7;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:transform .2s,opacity .35s;
+}
+.wax-seal::before{
+  content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.32) 50%,transparent 62%);
+  transform:translateX(-100%);animation:sheen 3.6s ease-in-out infinite;
+}
+@keyframes sheen{0%,55%{transform:translateX(-100%);}100%{transform:translateX(120%);}}
+.wax-seal::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(255,232,235,.55);pointer-events:none;}
+.wax-seal:active{transform:translate(-50%,-50%) scale(.93);}
+.env-box.opening .wax-seal{opacity:0;transform:translate(-50%,-50%) scale(.6);pointer-events:none;}
+.wax-txt{font-size:11px;font-weight:700;letter-spacing:2px;margin-top:3px;position:relative;z-index:2;}
+.env-hint{margin-top:24px;font-size:12px;color:var(--muted);letter-spacing:2px;}
+
+/* STAGE 2 & 3: Haute Embossed Ticket */
+.ticket-stage{width:100%;max-width:374px;position:relative;z-index:5;animation:fadeUp .55s ease;}
+.t-header{text-align:center;margin-bottom:14px;}
+.t-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 15px;border-radius:999px;
+  background:rgba(255,253,249,.88);border:1px solid rgba(193,150,100,.48);
+  color:var(--burgundy);font-size:10.5px;font-weight:700;letter-spacing:2.5px;
+  box-shadow:0 4px 12px rgba(105,54,60,.08);
+}
+.t-header h2{margin:10px 0 3px;font-size:21px;color:var(--ink);letter-spacing:1px;}
+.t-header p{margin:0;font-size:12px;color:var(--muted);font-family:-apple-system,"PingFang SC",sans-serif;}
+
+.ticket-outer{
+  background:linear-gradient(165deg,#FFFFFF 0%,#FBF3EC 100%);
+  border-radius:24px;padding:9px;
+  box-shadow:0 26px 54px rgba(105,54,60,.17),0 4px 14px rgba(105,54,60,.08),inset 0 1px 0 #fff;
+  border:1px solid rgba(193,150,100,.45);
+  position:relative;
+}
+.ticket-inner{
+  border-radius:17px;border:1px solid rgba(193,150,100,.45);
+  background:var(--ivory);position:relative;overflow:hidden;
+}
+.filigree{position:absolute;width:30px;height:30px;pointer-events:none;opacity:.7;}
+.f-tl{top:7px;left:7px;}.f-tr{top:7px;right:7px;transform:scaleX(-1);}
+.f-bl{bottom:7px;left:7px;transform:scaleY(-1);}.f-br{bottom:7px;right:7px;transform:scale(-1);}
+
+.tk-top{
+  padding:18px 20px 14px;border-bottom:1px dashed rgba(193,150,100,.52);
+  display:flex;justify-content:space-between;align-items:center;position:relative;
+}
+.tk-top::before,.tk-top::after{
+  content:"";position:absolute;bottom:-10px;width:20px;height:20px;border-radius:50%;
+  background:var(--bg-2);border:1px solid rgba(193,150,100,.45);
+}
+.tk-top::before{left:-12px;}.tk-top::after{right:-12px;}
+.tk-holder{font-size:12px;color:var(--muted);font-family:-apple-system,"PingFang SC",sans-serif;}
+.tk-holder strong{color:var(--ink);font-size:16px;font-family:"Songti SC",serif;letter-spacing:.5px;}
+.tk-serial{font-size:10.5px;color:var(--champagne);font-weight:700;letter-spacing:1.6px;}
+
+.scratch-vault{
+  position:relative;margin:16px;border-radius:15px;overflow:hidden;min-height:214px;
+  background:radial-gradient(circle at 50% 24%,#FFFFFF 0%,#FDF2F4 62%,#F7E9DF 100%);
+  border:1px solid rgba(168,67,83,.18);
+  box-shadow:inset 0 2px 12px rgba(105,54,60,.07);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:22px 16px;text-align:center;
+}
+.medallion{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(145deg,#FFFDFB,#FBECEF);
+  border:1px solid rgba(193,150,100,.5);
+  box-shadow:0 8px 18px rgba(168,67,83,.12),inset 0 1px 0 #fff;
+  display:flex;align-items:center;justify-content:center;color:var(--rose);
+}
+.reward-title{font-size:21px;font-weight:800;color:var(--burgundy);margin-top:12px;letter-spacing:.8px;}
+.reward-note{font-size:13px;color:#52393D;margin-top:9px;line-height:1.72;max-width:268px;font-family:-apple-system,"PingFang SC",sans-serif;}
+.reward-rule{margin-top:12px;font-size:11px;color:#93673A;font-weight:700;background:rgba(193,150,100,.14);border:1px solid rgba(193,150,100,.32);padding:4px 12px;border-radius:999px;font-family:-apple-system,"PingFang SC",sans-serif;}
+
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .5s ease;}
+#scratchCanvas.cleared{opacity:0;pointer-events:none;}
+
+.tk-foot{padding:2px 20px 18px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-family:-apple-system,"PingFang SC",sans-serif;}
+.tk-status{color:var(--burgundy);font-weight:700;}
+
+.stamp-ring{
+  position:absolute;right:20px;bottom:48px;width:86px;height:86px;border-radius:50%;
+  border:2.5px solid rgba(168,67,83,.9);color:var(--burgundy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:900;letter-spacing:1.5px;
+  background:rgba(255,250,251,.72);
+  box-shadow:inset 0 0 0 4px rgba(255,250,251,.85),inset 0 0 0 5px rgba(168,67,83,.45);
+  transform:rotate(-15deg) scale(1.7);opacity:0;pointer-events:none;
+  transition:all .32s cubic-bezier(.2,1.35,.4,1);
+}
+.stamp-ring.show{opacity:.95;transform:rotate(-15deg) scale(1);}
+
+.actions{margin-top:16px;display:flex;flex-direction:column;gap:10px;}
+.btn{width:100%;border:none;border-radius:14px;padding:13px 16px;font-size:14.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .1s;font-family:-apple-system,"PingFang SC",sans-serif;letter-spacing:.6px;}
+.btn:active{transform:scale(.97);}
+.btn-rose{background:linear-gradient(135deg,#BA4C5D,#842B39);color:#FFF9F7;box-shadow:0 12px 26px rgba(132,43,57,.28),inset 0 1px 0 rgba(255,255,255,.28);}
+.btn-soft{background:rgba(255,253,249,.9);color:var(--burgundy);border:1px solid rgba(193,150,100,.48);box-shadow:0 6px 14px rgba(105,54,60,.08);}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+#fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;}
+
+/* Drawer */
+.mask{position:fixed;inset:0;background:rgba(44,27,30,.55);z-index:80;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+.mask.open{opacity:1;pointer-events:auto;}
+.sheet{width:100%;max-width:440px;max-height:86dvh;overflow-y:auto;background:#FFFDF9;border-radius:24px 24px 0 0;padding:18px 16px calc(24px + var(--safe-b));transform:translateY(100%);transition:transform .24s ease;border-top:2px solid var(--champagne-hi);font-family:-apple-system,"PingFang SC",sans-serif;}
+.mask.open .sheet{transform:translateY(0);}
+.s-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.s-head h3{margin:0;font-size:16px;color:var(--burgundy);}
+.s-close{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.chip{background:var(--rose-soft);color:var(--burgundy);border:1px solid rgba(168,67,83,.2);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;}
+.field{margin-bottom:10px;}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600;}
+.field input,.field textarea{width:100%;border:1px solid #E5D1CA;border-radius:10px;padding:10px 11px;font-size:13.5px;color:var(--ink);background:#fff;font-family:inherit;}
+.field textarea{min-height:68px;resize:vertical;}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:rgba(44,27,30,.92);color:#FFF5F6;padding:9px 16px;border-radius:999px;font-size:12.5px;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;font-family:-apple-system,"PingFang SC",sans-serif;}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<canvas id="fxCanvas"></canvas>
+
+<div class="top-bar" id="topBar">
+  <button class="pill" onclick="openSheet()">定制这张券</button>
+  <button class="pill solid" onclick="shareLink()">复制专属链接</button>
+</div>
+
+<main class="app">
+  <span class="dust d1"></span><span class="dust d2"></span>
+  <span class="dust d3"></span><span class="dust d4"></span>
+
+  <!-- STAGE 1: Haute 3D Wax-Seal Envelope -->
+  <section id="stage1" class="env-stage">
+    <div class="kicker">ÉDITION PRIVÉE · 2027</div>
+    <div class="kicker-cn">今 日 份 偏 爱</div>
+    <div class="env-box" id="envBox">
+      <div class="env-back">
+        <div class="env-letter">
+          <svg class="env-crest" viewBox="0 0 36 36" fill="none">
+            <path d="M18 30C18 30 6 22.4 6 13.5C6 9.4 9.2 6.5 13 6.5C15.4 6.5 17.2 7.8 18 9.6C18.8 7.8 20.6 6.5 23 6.5C26.8 6.5 30 9.4 30 13.5C30 22.4 18 30 18 30Z" stroke="#C19664" stroke-width="1.3"/>
+            <path d="M18 25C18 25 10.5 19.6 10.5 13.8C10.5 11.4 12.4 9.8 14.5 9.8C16 9.8 17.2 10.7 18 12C18.8 10.7 20 9.8 21.5 9.8C23.6 9.8 25.5 11.4 25.5 13.8C25.5 19.6 18 25 18 25Z" stroke="#A84353" stroke-width="1"/>
+          </svg>
+          <div class="env-salute">For My Favorite Person</div>
+          <div class="env-name" id="eTo">亲爱的</div>
+          <div class="env-sub">信封里为你封存了一张玫瑰金箔特权券，轻触火漆开启。</div>
+          <div class="env-from">—— <span id="eFrom">永远偏爱你的我</span></div>
+        </div>
+        <div class="env-pocket"></div>
+      </div>
+      <div class="env-flap"></div>
+      <button class="wax-seal" onclick="openEnvelope()" aria-label="拆开信封">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="position:relative;z-index:2">
+          <path d="M12 20.5C12 20.5 3.5 15 3.5 8.8C3.5 6 5.7 4 8.3 4C10 4 11.3 5 12 6.3C12.7 5 14 4 15.7 4C18.3 4 20.5 6 20.5 8.8C20.5 15 12 20.5 12 20.5Z" stroke="#FFF4F5" stroke-width="1.6"/>
+        </svg>
+        <span class="wax-txt">拆封</span>
+      </button>
+    </div>
+    <div class="env-hint">轻触火漆印章 · 开启今日份浪漫</div>
+  </section>
+
+  <!-- STAGE 2 & 3: Embossed Foil Love Ticket -->
+  <section id="stage2" class="ticket-stage hidden">
+    <div class="t-header">
+      <span class="t-badge">✦ PRIVILÈGE D'AMOUR ✦</span>
+      <h2 id="guideTitle">手指轻刮玫瑰金箔</h2>
+      <p id="guideSub">刮开涂层，解锁藏在里面的专属偏爱</p>
+    </div>
+
+    <div class="ticket-outer">
+      <div class="ticket-inner">
+        <svg class="filigree f-tl" viewBox="0 0 32 32" fill="none"><path d="M2 22V6C2 3.8 3.8 2 6 2H22M7 15C7 10.5 10.5 7 15 7" stroke="#C19664" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <svg class="filigree f-tr" viewBox="0 0 32 32" fill="none"><path d="M2 22V6C2 3.8 3.8 2 6 2H22M7 15C7 10.5 10.5 7 15 7" stroke="#C19664" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <svg class="filigree f-bl" viewBox="0 0 32 32" fill="none"><path d="M2 22V6C2 3.8 3.8 2 6 2H22M7 15C7 10.5 10.5 7 15 7" stroke="#C19664" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <svg class="filigree f-br" viewBox="0 0 32 32" fill="none"><path d="M2 22V6C2 3.8 3.8 2 6 2H22M7 15C7 10.5 10.5 7 15 7" stroke="#C19664" stroke-width="1.3" stroke-linecap="round"/></svg>
+
+        <div class="tk-top">
+          <div class="tk-holder">持券人：<strong id="tTo">亲爱的</strong></div>
+          <div class="tk-serial">NO.0520-2027</div>
+        </div>
+
+        <div class="scratch-vault" id="scratchBox">
+          <div class="medallion">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M14 23.5C14 23.5 4.5 17.5 4.5 10.4C4.5 7.2 7 4.8 10 4.8C11.9 4.8 13.3 5.9 14 7.4C14.7 5.9 16.1 4.8 18 4.8C21 4.8 23.5 7.2 23.5 10.4C23.5 17.5 14 23.5 14 23.5Z" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M14 11L15 13.4L17.5 13.7L15.6 15.4L16.2 17.8L14 16.5L11.8 17.8L12.4 15.4L10.5 13.7L13 13.4L14 11Z" fill="#C19664"/>
+            </svg>
+          </div>
+          <div class="reward-title" id="rTitle">无条件免生气 + 奶茶召唤券</div>
+          <div class="reward-note" id="rNote">不管今天是不是有点累，还是突然嘴馋想喝甜的，只要亮出这张券，我立刻无条件响应。</div>
+          <div class="reward-rule" id="rRule">永久有效 · 随时可兑 · 最终解释权归你所有</div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+
+        <div class="tk-foot">
+          <span>签发人：<strong id="tFrom">永远偏爱你的我</strong></span>
+          <span class="tk-status" id="tStatus">待刮开</span>
+        </div>
+
+        <div class="stamp-ring" id="loveStamp"><span>已签收</span><span>生效</span></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-rose hidden" id="stampBtn" onclick="stampTicket()">盖章签收 · 立即生效</button>
+      <div class="btn-row">
+        <button class="btn btn-soft" onclick="saveTicketPng()">保存纪念票根</button>
+        <button class="btn btn-soft" onclick="openSheet()">回赠TA一张</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Customization Drawer -->
+<div class="mask" id="sheetMask" onclick="closeSheet()">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="s-head">
+      <h3>定制专属心动刮刮券</h3>
+      <button class="s-close" onclick="closeSheet()">关闭</button>
+    </div>
+    <div class="presets">
+      <button class="chip" onclick="applyPreset(0)">奶茶免生气券</button>
+      <button class="chip" onclick="applyPreset(1)">30分钟按摩券</button>
+      <button class="chip" onclick="applyPreset(2)">私人影院之夜</button>
+      <button class="chip" onclick="applyPreset(3)">周末听你安排</button>
+      <button class="chip" onclick="applyPreset(4)">深夜宵夜召唤</button>
+    </div>
+    <div class="field"><label>TA 的专属称呼</label><input id="iTo" maxlength="16"></div>
+    <div class="field"><label>你的署名</label><input id="iFrom" maxlength="16"></div>
+    <div class="field"><label>特权券名称</label><input id="iTitle" maxlength="24"></div>
+    <div class="field"><label>藏在涂层里的悄悄话</label><textarea id="iNote" maxlength="110"></textarea></div>
+    <div class="field"><label>兑换规则</label><input id="iRule" maxlength="32"></div>
+    <button class="btn btn-rose" onclick="applyAndShare()">保存并复制微信专属链接</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRESETS = [
+  {title:'无条件免生气 + 奶茶召唤券', note:'不管今天是不是有点累，还是突然嘴馋想喝甜的，只要亮出这张券，我立刻无条件响应。', rule:'永久有效 · 随时可兑 · 最终解释权归你所有'},
+  {title:'30 分钟专属肩颈按摩券', note:'辛苦啦我的宝贝，凭此券可随时召唤认真不敷衍的专属捏肩捶背服务。', rule:'随时生效 · 可叠加撒娇延长 10 分钟'},
+  {title:'专属电影 + 拥抱之夜券', note:'片单你选、零食我买、灯光调暗，今晚手机静音，只负责窝在一起看电影。', rule:'本周末起随时有效 · 附赠无限续杯拥抱'},
+  {title:'周末全天听你安排约会券', note:'去哪玩、吃什么、几点出门全听你指挥，我只负责拍照、拎包和夸你好看。', rule:'提前一天出示 · 100% 准时赴约'},
+  {title:'深夜宵夜即时召唤券', note:'半夜饿了别忍着，出示此券立刻安排你最想吃的那家宵夜，热量算我的。', rule:'24 小时待命 · 立刻兑现'}
+];
+
+let state = {
+  to: '亲爱的',
+  from: '永远偏爱你的我',
+  title: PRESETS[0].title,
+  note: PRESETS[0].note,
+  rule: PRESETS[0].rule
+};
+let scratched = false;
+
+function b64Encode(obj){ return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function b64Decode(str){ let s=str.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; return JSON.parse(decodeURIComponent(escape(atob(s)))); }
+
+function init(){
+  const c = new URLSearchParams(location.search).get('c');
+  if(c){
+    try{ state = {...state, ...b64Decode(c)}; document.getElementById('topBar').classList.add('hidden'); }catch(e){}
+  }
+  syncUI();
+}
+function syncUI(){
+  document.getElementById('eTo').textContent = state.to;
+  document.getElementById('eFrom').textContent = state.from;
+  document.getElementById('tTo').textContent = state.to;
+  document.getElementById('tFrom').textContent = state.from;
+  document.getElementById('rTitle').textContent = state.title;
+  document.getElementById('rNote').textContent = state.note;
+  document.getElementById('rRule').textContent = state.rule;
+  document.title = `给${state.to}的一封法式火漆心动券`;
+}
+
+let audioCtx = null;
+function playWarmChord(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i)=>{
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq, now + i*0.075);
+      g.gain.setValueAtTime(0.07, now + i*0.075);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i*0.075 + 0.62);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i*0.075); o.stop(now + i*0.075 + 0.65);
+    });
+  }catch(e){}
+}
+
+function openEnvelope(){
+  const box = document.getElementById('envBox');
+  if(box.classList.contains('opening')) return;
+  box.classList.add('opening');
+  playWarmChord();
+  if(navigator.vibrate) navigator.vibrate(25);
+  setTimeout(()=>{
+    document.getElementById('stage1').classList.add('hidden');
+    document.getElementById('stage2').classList.remove('hidden');
+    setTimeout(initScratchCanvas, 60);
+  }, 680);
+}
+
+function initScratchCanvas(){
+  const box = document.getElementById('scratchBox');
+  const cv = document.getElementById('scratchCanvas');
+  const rect = box.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(rect.width * dpr); cv.height = Math.round(rect.height * dpr);
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+  grad.addColorStop(0, '#E7C1B7'); grad.addColorStop(0.32, '#CFA0A2');
+  grad.addColorStop(0.55, '#EED3C6'); grad.addColorStop(0.82, '#C79298'); grad.addColorStop(1, '#DCB497');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, rect.width, rect.height);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  for(let i = -rect.height; i < rect.width + rect.height; i += 26){
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 9, 0);
+    ctx.lineTo(i - rect.height + 9, rect.height); ctx.lineTo(i - rect.height, rect.height);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.strokeStyle = 'rgba(255,250,247,0.58)'; ctx.lineWidth = 1.2;
+  ctx.strokeRect(10, 10, rect.width - 20, rect.height - 20);
+
+  ctx.fillStyle = '#FFFDFB'; ctx.textAlign = 'center';
+  ctx.font = 'bold 16.5px "Songti SC","PingFang SC",serif';
+  ctx.fillText('✦ 轻 刮 玫 瑰 金 箔 ✦', rect.width/2, rect.height/2 - 4);
+  ctx.font = '12px "PingFang SC",sans-serif'; ctx.fillStyle = 'rgba(255,253,251,0.9)';
+  ctx.fillText('解锁藏在里面的专属偏爱', rect.width/2, rect.height/2 + 20);
+
+  let drawing = false, moves = 0;
+  function getPos(e){ const r = cv.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e; return {x: pt.clientX - r.left, y: pt.clientY - r.top}; }
+  function scratch(e){
+    if(!drawing || scratched) return;
+    const p = getPos(e);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath(); ctx.arc(p.x, p.y, 24, 0, Math.PI*2); ctx.fill();
+    moves++; if(moves % 10 === 0) checkProgress(cv);
+  }
+  cv.onpointerdown = (e)=>{ drawing = true; scratch(e); };
+  cv.onpointermove = (e)=>{ if(drawing){ e.preventDefault(); scratch(e); } };
+  window.onpointerup = ()=>{ if(drawing){ drawing = false; if(!scratched) checkProgress(cv); } };
+}
+
+function checkProgress(cv){
+  try{
+    const data = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+    let transparent = 0, total = 0;
+    for(let i = 3; i < data.length; i += 64){ total++; if(data[i] < 128) transparent++; }
+    if(transparent / total > 0.36) revealCoupon();
+  }catch(e){}
+}
+
+function revealCoupon(){
+  if(scratched) return;
+  scratched = true;
+  document.getElementById('scratchCanvas').classList.add('cleared');
+  document.getElementById('guideTitle').textContent = '今日份专属偏爱已解锁';
+  document.getElementById('guideSub').textContent = '按下盖章签收，随时向TA兑现';
+  document.getElementById('tStatus').textContent = '已刮开 · 待签收';
+  document.getElementById('stampBtn').classList.remove('hidden');
+  playWarmChord(); burstSparkles(26);
+  if(navigator.vibrate) navigator.vibrate([25,30,45]);
+}
+
+function stampTicket(){
+  document.getElementById('loveStamp').classList.add('show');
+  document.getElementById('tStatus').textContent = '已签收生效';
+  document.getElementById('stampBtn').textContent = '已盖章签收 · 可保存票根发给TA';
+  playWarmChord(); burstSparkles(36);
+  if(navigator.vibrate) navigator.vibrate(45);
+  showToast('已盖章生效，保存纪念票根发给TA吧');
+}
+
+function burstSparkles(count){
+  const cv = document.getElementById('fxCanvas'), ctx = cv.getContext('2d');
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  const colors = ['#C19664','#A84353','#E6C99E','#D98A95'];
+  const ps = Array.from({length:count}, ()=>({
+    x: cv.width/2 + (Math.random()-0.5)*140, y: cv.height*0.48,
+    vx: (Math.random()-0.5)*5.5, vy: -Math.random()*6.5 - 2,
+    s: 3 + Math.random()*4, c: colors[Math.floor(Math.random()*colors.length)], life: 56
+  }));
+  let last = 0;
+  function tick(ts){
+    if(ts - last < 30){ requestAnimationFrame(tick); return; }
+    last = ts; ctx.clearRect(0,0,cv.width,cv.height);
+    let alive = false;
+    ps.forEach(p=>{
+      if(p.life <= 0) return; alive = true;
+      p.x += p.vx; p.y += p.vy; p.vy += 0.14; p.life--;
+      ctx.save(); ctx.globalAlpha = Math.min(1, p.life/20); ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI*2); ctx.fill(); ctx.restore();
+    });
+    if(alive) requestAnimationFrame(tick); else ctx.clearRect(0,0,cv.width,cv.height);
+  }
+  requestAnimationFrame(tick);
+}
+
+function saveTicketPng(){
+  const c = document.createElement('canvas'); c.width = 750; c.height = 1000;
+  const ctx = c.getContext('2d');
+  const bg = ctx.createLinearGradient(0,0,0,1000);
+  bg.addColorStop(0,'#FAF2EC'); bg.addColorStop(1,'#E5CFC8');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,750,1000);
+  ctx.fillStyle = '#FFFDF9'; ctx.strokeStyle = '#C19664'; ctx.lineWidth = 3;
+  roundRect(ctx, 48, 60, 654, 880, 30, true, true);
+  ctx.strokeStyle = 'rgba(193,150,100,0.42)'; ctx.lineWidth = 1.5;
+  roundRect(ctx, 64, 76, 622, 848, 20, false, true);
+
+  ctx.fillStyle = '#C19664'; ctx.textAlign = 'center';
+  ctx.font = 'bold 22px "Georgia","Songti SC",serif';
+  ctx.fillText("✦ PRIVILÈGE D'AMOUR · 2027 ✦", 375, 148);
+  ctx.fillStyle = '#82696C'; ctx.font = '25px "PingFang SC",sans-serif';
+  ctx.fillText(`持券人：${state.to}`, 375, 208);
+  ctx.fillStyle = '#7E2B39'; ctx.font = 'bold 42px "Songti SC","PingFang SC",serif';
+  wrapText(ctx, state.title, 375, 360, 540, 58);
+  ctx.fillStyle = '#4A3335'; ctx.font = '27px "PingFang SC",sans-serif';
+  wrapText(ctx, `“${state.note}”`, 375, 505, 520, 46);
+  ctx.fillStyle = '#93673A'; ctx.font = 'bold 23px "PingFang SC",sans-serif';
+  ctx.fillText(state.rule, 375, 740);
+  ctx.fillStyle = '#82696C'; ctx.font = '24px "PingFang SC",sans-serif';
+  ctx.fillText(`签发人：${state.from}`, 375, 845);
+
+  const a = document.createElement('a'); a.href = c.toDataURL('image/png');
+  a.download = `法式心动券_${state.to}.png`; a.click();
+  showToast('高清纪念票根已保存');
+}
+function roundRect(ctx,x,y,w,h,r,fill,stroke){
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  if(fill) ctx.fill(); if(stroke) ctx.stroke();
+}
+function wrapText(ctx,text,x,y,maxW,lh){
+  let line='', cy=y;
+  for(const ch of text){ if(ctx.measureText(line+ch).width>maxW && line){ ctx.fillText(line,x,cy); line=ch; cy+=lh; } else line+=ch; }
+  if(line) ctx.fillText(line,x,cy);
+}
+
+function openSheet(){
+  document.getElementById('iTo').value = state.to; document.getElementById('iFrom').value = state.from;
+  document.getElementById('iTitle').value = state.title; document.getElementById('iNote').value = state.note;
+  document.getElementById('iRule').value = state.rule;
+  document.getElementById('sheetMask').classList.add('open');
+}
+function closeSheet(){ document.getElementById('sheetMask').classList.remove('open'); }
+function applyPreset(idx){
+  const p = PRESETS[idx];
+  document.getElementById('iTitle').value = p.title;
+  document.getElementById('iNote').value = p.note;
+  document.getElementById('iRule').value = p.rule;
+}
+function applyAndShare(){
+  state = {
+    to: document.getElementById('iTo').value.trim() || '亲爱的',
+    from: document.getElementById('iFrom').value.trim() || '永远偏爱你的我',
+    title: document.getElementById('iTitle').value.trim() || PRESETS[0].title,
+    note: document.getElementById('iNote').value.trim() || PRESETS[0].note,
+    rule: document.getElementById('iRule').value.trim() || PRESETS[0].rule
+  };
+  syncUI(); closeSheet(); shareLink();
+}
+function shareLink(){
+  const url = `${location.origin}${location.pathname}?c=${b64Encode(state)}`;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(()=>showToast('专属链接已复制，发给TA吧')).catch(()=>fallbackCopy(url));
+  } else fallbackCopy(url);
+}
+function fallbackCopy(txt){
+  const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); showToast('专属链接已复制，发给TA吧'); }catch(e){ showToast('请复制浏览器地址栏链接'); }
+  document.body.removeChild(ta);
+}
+function showToast(m){
+  const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show');
+  clearTimeout(window._t); window._t = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+init();
+</script>
+</body>
+</html>

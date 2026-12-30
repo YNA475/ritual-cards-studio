@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>微信红包 · 恭喜发财，大吉大利</title>
+<meta name="description" content="恭喜发财，大吉大利，点击拆开专属红包。" />
+<meta property="og:title" content="微信红包 · 恭喜发财，大吉大利" />
+<meta property="og:description" content="给你发了一个专属大红包，快来拆开看看！" />
+<style>
+:root{
+  --wx-red:#F25542;
+  --wx-red-deep:#C93627;
+  --gold:#EBCD99;
+  --gold-bright:#FCE5B2;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+html,body{margin:0;padding:0;background:#101012;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;overflow-x:hidden;}
+.app{
+  max-width:440px;margin:0 auto;min-height:100dvh;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px 18px calc(24px + var(--safe-b));
+  background:radial-gradient(circle at 50% 34%,rgba(220,56,42,.26) 0%,rgba(26,22,22,.96) 56%,#111012 100%);
+}
+.top-bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:412px;display:flex;justify-content:space-between;align-items:center;z-index:40;pointer-events:none;}
+.top-pill{pointer-events:auto;background:rgba(20,20,24,.72);border:1px solid rgba(255,255,255,.16);color:#F3F4F6;font-size:12px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;}
+.top-pill.gold{background:linear-gradient(135deg,#F7C65E,#D49222);color:#261300;border:none;box-shadow:0 6px 16px rgba(212,146,34,.3);}
+.hidden{display:none !important;}
+
+/* STAGE 1: Layered Tactile WeChat Red Packet */
+.rp-card{
+  width:100%;max-width:338px;height:528px;border-radius:18px;
+  background:linear-gradient(180deg,#DF4433 0%,#B82B1D 100%);
+  position:relative;overflow:hidden;
+  box-shadow:0 30px 64px rgba(0,0,0,.62),0 0 0 1px rgba(255,214,155,.18);
+  display:flex;flex-direction:column;align-items:center;
+  animation:popIn .42s cubic-bezier(.2,1.1,.3,1);
+}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(18px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.rp-lid{
+  width:134%;height:360px;
+  background:
+    radial-gradient(circle at 50% 18%,rgba(255,130,105,.24),transparent 52%),
+    linear-gradient(180deg,#F55D4A 0%,#E14634 86%,#D23B2B 100%);
+  border-radius:0 0 50% 50% / 0 0 82px 82px;
+  border-bottom:2px solid rgba(252,229,178,.42);
+  box-shadow:0 10px 26px rgba(105,15,8,.38);
+  display:flex;flex-direction:column;align-items:center;padding-top:76px;
+  position:relative;z-index:2;
+  transition:transform .48s cubic-bezier(.4,0,.2,1);
+}
+.rp-card.splitting .rp-lid{transform:translateY(-130px);}
+.rp-avatar{
+  width:50px;height:50px;border-radius:10px;
+  background:linear-gradient(135deg,#FDE68A,#E59A1A);
+  color:#5E2C04;font-size:23px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(85,18,8,.28),inset 0 1px 0 rgba(255,255,255,.65);
+}
+.rp-sender{margin-top:14px;font-size:17px;font-weight:600;color:#FFE5BD;}
+.rp-wish{margin-top:18px;font-size:23px;font-weight:700;color:#FFECBF;letter-spacing:1px;padding:0 36px;text-align:center;line-height:1.38;text-shadow:0 2px 8px rgba(110,18,10,.3);}
+
+/* 3D Beveled Metallic Gold Coin */
+.rp-open-btn{
+  width:98px;height:98px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#FFF1CA 0%,#E5BE74 62%,#BA8B3A 100%);
+  border:3px solid #FCE8C2;
+  box-shadow:0 12px 28px rgba(95,12,6,.46),inset 0 2px 6px rgba(255,255,255,.75),inset 0 -4px 8px rgba(112,72,14,.45);
+  position:absolute;top:310px;z-index:5;
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;font-weight:900;color:#472E0C;cursor:pointer;
+  transition:transform .12s;overflow:hidden;
+}
+.rp-open-btn::after{
+  content:"";position:absolute;inset:7px;border-radius:50%;
+  border:1.5px solid rgba(130,86,20,.28);pointer-events:none;
+}
+.rp-open-btn:active{transform:scale(.93);}
+.rp-open-btn.spinning{animation:coinSpin .5s linear infinite;}
+@keyframes coinSpin{0%{transform:rotateY(0deg);}100%{transform:rotateY(360deg);}}
+.rp-footer{position:absolute;bottom:22px;font-size:12px;color:rgba(255,226,181,.72);z-index:2;letter-spacing:.5px;}
+
+/* STAGE 2: Realistic WeChat Balance Flash -> Glitch */
+.fake-wx{
+  width:100%;max-width:356px;background:#fff;color:#111;border-radius:20px;overflow:hidden;
+  text-align:center;box-shadow:0 24px 56px rgba(0,0,0,.55);position:relative;
+}
+.fake-arch{
+  height:74px;background:linear-gradient(180deg,#F25542,#E24533);
+  border-radius:0 0 50% 50% / 0 0 32px 32px;
+}
+.fake-body{padding:22px 22px 30px;}
+.fake-top{font-size:15px;color:#333;font-weight:600;}
+.fake-amt{font-size:50px;font-weight:800;color:#C9A05B;margin:12px 0 6px;font-variant-numeric:tabular-nums;}
+.fake-amt span{font-size:20px;font-weight:700;margin-left:3px;}
+.fake-sub{font-size:13px;color:#576B95;}
+.fake-wx.glitch{animation:shakeGlitch .44s linear both;}
+@keyframes shakeGlitch{
+  0%,100%{transform:translate(0,0);}
+  20%{transform:translate(-9px,4px) skewX(-3deg);filter:hue-rotate(35deg);}
+  40%{transform:translate(9px,-5px) skewX(4deg);}
+  60%{transform:translate(-6px,3px);}
+  80%{transform:translate(6px,-2px);}
+}
+.fake-stamp-banner{
+  position:absolute;inset:0;background:rgba(16,14,18,.9);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#FDE047;font-size:24px;font-weight:900;opacity:0;transition:opacity .2s;
+}
+.fake-stamp-banner.show{opacity:1;}
+
+/* STAGE 3: Crimson Velvet & Gold-Foil Award Folder */
+.cert-wrap{width:100%;max-width:382px;animation:popIn .45s cubic-bezier(.2,1.1,.3,1);}
+.cert-folder{
+  background:linear-gradient(160deg,#8C1818 0%,#5A0D0D 100%);
+  padding:10px;border-radius:22px;
+  border:1.5px solid rgba(246,196,83,.55);
+  box-shadow:0 26px 56px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,230,170,.35);
+}
+.cert-paper{
+  background:linear-gradient(180deg,#FFFDF4 0%,#FDF2D4 100%);
+  color:#3B1F0B;border-radius:14px;padding:20px 16px 18px;
+  border:2px solid #C8922A;
+  box-shadow:inset 0 0 0 4px #FFFBF0,inset 0 0 0 5.5px rgba(200,146,42,.42);
+  position:relative;overflow:hidden;
+}
+.cert-watermark{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:42px;font-weight:900;color:rgba(200,146,42,.08);
+  transform:rotate(-24deg);pointer-events:none;letter-spacing:8px;white-space:nowrap;
+}
+.cert-head{text-align:center;position:relative;z-index:2;}
+.cert-crest{font-size:32px;line-height:1;}
+.cert-badge{
+  display:inline-block;margin-top:4px;background:linear-gradient(135deg,#B91C1C,#8B1212);
+  color:#FEF3C7;font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;
+  letter-spacing:1.5px;border:1px solid #F2C96B;
+}
+.cert-head h2{margin:8px 0 0;font-size:23px;font-weight:900;color:#921717;letter-spacing:2px;font-family:"Songti SC","PingFang SC",serif;}
+.cert-body{
+  position:relative;z-index:2;margin-top:14px;
+  background:rgba(255,255,255,.78);border:1px solid rgba(200,146,42,.32);
+  border-radius:12px;padding:15px 14px;text-align:center;
+  box-shadow:0 4px 12px rgba(120,65,20,.06);
+}
+.cert-to{font-size:14.5px;color:#6B4226;}
+.cert-to strong{font-size:20px;color:#111;border-bottom:2px solid #D97706;padding:0 6px;}
+.cert-award{margin:11px 0 10px;font-size:20px;font-weight:900;color:#B91C1C;line-height:1.35;}
+.cert-msg{font-size:13.5px;color:#4B3220;line-height:1.68;text-align:left;background:#FFF9EB;padding:10px 12px;border-radius:8px;border-left:3.5px solid #D97706;}
+.cert-pledge{margin-top:10px;font-size:12.5px;color:#9A3412;font-weight:700;background:#FFEDD5;padding:8px 10px;border-radius:8px;border:1px dashed rgba(217,119,6,.4);}
+.cert-sign{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;font-size:12px;color:#78350F;}
+
+/* 3D Slammed Official Seal */
+.seal{
+  position:absolute;right:18px;bottom:48px;width:82px;height:82px;border:3px solid #DC2626;border-radius:50%;
+  color:#DC2626;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:12px;font-weight:900;background:rgba(254,242,242,.45);
+  box-shadow:inset 0 0 0 4px rgba(254,242,242,.6),inset 0 0 0 5.5px rgba(220,38,38,.45);
+  transform:rotate(-16deg) scale(1.7);opacity:0;pointer-events:none;z-index:5;
+  transition:all .26s cubic-bezier(.2,1.35,.4,1);
+}
+.seal.stamped{opacity:.94;transform:rotate(-16deg) scale(1);}
+.seal span{font-size:13px;letter-spacing:1.5px;}
+
+.taunt-tip{text-align:center;font-size:12.5px;color:#FCD34D;min-height:20px;margin-top:8px;font-weight:600;}
+.btn-stack{margin-top:10px;display:flex;flex-direction:column;gap:10px;position:relative;min-height:106px;}
+.btn{width:100%;border:none;border-radius:13px;padding:13px 16px;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s;}
+.btn:active{transform:scale(.97);}
+.btn-accept{background:linear-gradient(135deg,#F7C65E,#D49222);color:#361A04;box-shadow:0 10px 24px rgba(212,146,34,.34),inset 0 1px 0 rgba(255,255,255,.5);}
+.btn-dodge{background:rgba(255,255,255,.1);color:#E5E7EB;border:1px solid rgba(255,255,255,.2);transition:transform .18s cubic-bezier(.2,1.2,.4,1);}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+.btn-sub{background:rgba(255,255,255,.08);color:#FDE68A;border:1px solid rgba(253,230,138,.28);font-size:13px;padding:10px;}
+
+#fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;}
+
+/* Drawer */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:80;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+.mask.open{opacity:1;pointer-events:auto;}
+.sheet{width:100%;max-width:440px;max-height:86dvh;overflow-y:auto;background:#1C1B20;color:#F9FAFB;border-radius:22px 22px 0 0;padding:18px 16px calc(24px + var(--safe-b));border-top:1.5px solid rgba(247,198,94,.35);transform:translateY(100%);transition:transform .24s ease;}
+.mask.open .sheet{transform:translateY(0);}
+.s-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.s-head h3{margin:0;font-size:16px;color:#FDE68A;}
+.s-close{background:none;border:none;color:#9CA3AF;font-size:14px;cursor:pointer;}
+.field{margin-bottom:11px;}
+.field label{display:block;font-size:12px;color:#D1D5DB;margin-bottom:5px;font-weight:600;}
+.field input,.field textarea{width:100%;background:#111115;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px 11px;color:#fff;font-size:13.5px;font-family:inherit;}
+.field textarea{min-height:66px;resize:vertical;}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.preset-chip{background:rgba(245,158,11,.15);color:#FDE68A;border:1px solid rgba(245,158,11,.35);border-radius:999px;padding:5px 10px;font-size:11.5px;cursor:pointer;}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.9);color:#FDE68A;padding:9px 16px;border-radius:999px;font-size:12.5px;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<canvas id="fxCanvas"></canvas>
+
+<div class="top-bar" id="topBar">
+  <button class="top-pill" onclick="openSheet()">✏️ 定制整蛊内容</button>
+  <button class="top-pill gold" onclick="shareLink()">📤 复制微信整蛊链接</button>
+</div>
+
+<main class="app">
+  <!-- STAGE 1: Layered Tactile WeChat Red Packet -->
+  <section id="stage1" class="rp-card">
+    <div class="rp-lid">
+      <div class="rp-avatar" id="rpAvatar">友</div>
+      <div class="rp-sender"><span id="rpFrom">你最好的损友</span>的红包</div>
+      <div class="rp-wish" id="rpCover">恭喜发财，大吉大利</div>
+    </div>
+    <button class="rp-open-btn" id="openBtn" onclick="openRedPacket()">開</button>
+    <div class="rp-footer">微信红包 · 专属定向发送</div>
+  </section>
+
+  <!-- STAGE 2: Realistic Balance Flash -> Glitch -->
+  <section id="stage2" class="fake-wx hidden">
+    <div class="fake-arch"></div>
+    <div class="fake-body">
+      <div class="fake-top"><span id="fFrom">你最好的损友</span>的红包</div>
+      <div class="fake-amt">8,888.00<span>元</span></div>
+      <div class="fake-sub">已存入零钱，可直接消费 ›</div>
+    </div>
+    <div class="fake-stamp-banner" id="glitchBanner">
+      <div style="font-size:44px;">🤡</div>
+      <div style="margin-top:8px;">想啥呢！醒醒！</div>
+      <div style="font-size:14px;color:#FCA5A5;margin-top:4px;">正在为你颁发 2027 真实荣誉…</div>
+    </div>
+  </section>
+
+  <!-- STAGE 3: Crimson Velvet & Gold-Foil Award Certificate -->
+  <section id="stage3" class="cert-wrap hidden">
+    <div class="cert-folder">
+      <div class="cert-paper">
+        <div class="cert-watermark">官方认证 绝无虚假</div>
+        <div class="cert-head">
+          <div class="cert-crest">
+            <svg width="58" height="44" viewBox="0 0 64 48" fill="none" style="display:inline-block;filter:drop-shadow(0 3px 6px rgba(180,120,20,.28))">
+              <path d="M18 38C10 34 7 24 11 14C13 18 16 20 20 20M46 38C54 34 57 24 53 14C51 18 48 20 44 20" stroke="#C8922A" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M22 30L25 14L32 20L39 14L42 30H22Z" fill="url(#crownG)" stroke="#A36E14" stroke-width="1.4" stroke-linejoin="round"/>
+              <circle cx="32" cy="11" r="2.6" fill="#E8B949"/>
+              <circle cx="24" cy="12" r="2" fill="#E8B949"/>
+              <circle cx="40" cy="12" r="2" fill="#E8B949"/>
+              <defs><linearGradient id="crownG" x1="22" y1="14" x2="42" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#FCE29A"/><stop offset=".5" stop-color="#D99B2B"/><stop offset="1" stop-color="#9A6410"/></linearGradient></defs>
+            </svg>
+          </div>
+          <span class="cert-badge">损友联合会 · 2027 典藏认证</span>
+          <h2>年度光荣称号证书</h2>
+        </div>
+        <div class="cert-body">
+          <div class="cert-to">兹授予 <strong id="cTo">铁子</strong> 同志</div>
+          <div class="cert-award" id="cTitle">「2027 熬夜冠军兼干饭特级大师」</div>
+          <div class="cert-msg" id="cMsg">惊不惊喜？意不意外！虽然红包里没有 8888，但这份量身定做的年度大奖必须颁给你。</div>
+          <div class="cert-pledge" id="cPledge">📌 获奖附带条款：下次见面必须请颁奖人喝一杯大杯奶茶！</div>
+        </div>
+        <div class="cert-sign">
+          <span>编号：NO.2027-HAHA</span>
+          <span>颁奖人：<strong id="cFrom">你最好的损友</strong></span>
+        </div>
+        <div class="seal" id="redSeal"><span>含泪</span><span>认领</span></div>
+      </div>
+    </div>
+
+    <div class="taunt-tip" id="tauntTip"></div>
+
+    <div class="btn-stack">
+      <button class="btn btn-accept" id="acceptBtn" onclick="acceptAward()">😂 含泪盖章认领</button>
+      <button class="btn btn-dodge" id="dodgeBtn" onclick="dodgeReject()">😤 不服！我要退回</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-sub" onclick="savePoster()">🖼️ 保存证书发群里</button>
+      <button class="btn btn-sub" onclick="openSheet()">🤡 反手整蛊回去</button>
+    </div>
+  </section>
+</main>
+
+<!-- Customization Drawer -->
+<div class="mask" id="sheetMask" onclick="closeSheet()">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="s-head">
+      <h3>🤡 定制你的整蛊假红包</h3>
+      <button class="s-close" onclick="closeSheet()">关闭</button>
+    </div>
+    <div class="presets">
+      <span class="preset-chip" onclick="applyPreset(0)">🌙 熬夜干饭王</span>
+      <span class="preset-chip" onclick="applyPreset(1)">📱 已读不回大师</span>
+      <span class="preset-chip" onclick="applyPreset(2)">🍗 嘴上减肥大使</span>
+      <span class="preset-chip" onclick="applyPreset(3)">💼 摸鱼一级选手</span>
+    </div>
+    <div class="field"><label>发给谁（对方昵称）</label><input id="iTo" maxlength="16"></div>
+    <div class="field"><label>你的名字（红包显示）</label><input id="iFrom" maxlength="16"></div>
+    <div class="field"><label>红包封面诱饵语</label><input id="iCover" maxlength="24"></div>
+    <div class="field"><label>反转颁发的搞笑称号</label><input id="iTitle" maxlength="28"></div>
+    <div class="field"><label>整蛊吐槽正文</label><textarea id="iMsg" maxlength="110"></textarea></div>
+    <div class="field"><label>搞笑附带条款（比如请喝奶茶）</label><input id="iPledge" maxlength="40"></div>
+    <button class="btn btn-accept" onclick="applyAndShare()">📤 生成微信专属整蛊链接</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRESETS = [
+  {cover:'恭喜发财，大吉大利', title:'2027 熬夜冠军兼干饭特级大师', msg:'惊不惊喜？意不意外！虽然红包里没有 8888，但这份量身定做的年度大奖必须颁给你。', pledge:'下次见面必须请颁奖人喝一杯大杯奶茶！'},
+  {cover:'一点小小心意，快收下', title:'已读不回国家一级运动员', msg:'消息能拖三天绝不当天回，点赞之交界的珠穆朗玛峰！特发此证以资鼓励。', pledge:'看到这条 3 分钟内必须回复，否则请吃火锅！'},
+  {cover:'给你的 2027 开年大红包', title:'嘴上减肥实际宵夜形象大使', msg:'白天轻食配美式，半夜烧烤加可乐，你在自我安慰领域的造诣无人能敌！', pledge:'今晚宵夜算你的，不许抵赖！'},
+  {cover:'老板发年终奖了，快领！', title:'带薪摸鱼终身荣誉教授', msg:'工位坐得比谁都稳，鱼摸得比谁都香，2027 祝你继续优雅划水、工资照涨！', pledge:'下周下午茶由本荣誉教授赞助！'}
+];
+
+let state = {
+  to: '铁子',
+  from: '你最好的损友',
+  cover: PRESETS[0].cover,
+  title: PRESETS[0].title,
+  msg: PRESETS[0].msg,
+  pledge: PRESETS[0].pledge
+};
+let dodgeCount = 0;
+const TAUNTS = [
+  '手滑了吧？点不到哦 😜',
+  '退货通道已关闭，认命吧！',
+  '越点我跑越快，哈哈哈哈！',
+  '系统检测：该称号与你 100% 匹配，无法退回！',
+  '别挣扎了，乖乖点上面那个金色按钮 😂'
+];
+
+function b64Encode(obj){
+  return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64Decode(str){
+  let s = str.replace(/-/g,'+').replace(/_/g,'/');
+  while(s.length % 4) s += '=';
+  return JSON.parse(decodeURIComponent(escape(atob(s))));
+}
+
+function init(){
+  const c = new URLSearchParams(location.search).get('c');
+  if(c){
+    try{
+      state = {...state, ...b64Decode(c)};
+      document.getElementById('topBar').classList.add('hidden');
+    }catch(e){}
+  }
+  syncUI();
+}
+
+function syncUI(){
+  document.getElementById('rpFrom').textContent = state.from;
+  document.getElementById('rpAvatar').textContent = (state.from || '友').slice(0,1);
+  document.getElementById('rpCover').textContent = state.cover;
+  document.getElementById('fFrom').textContent = state.from;
+  document.getElementById('cTo').textContent = state.to;
+  document.getElementById('cTitle').textContent = `「${state.title}」`;
+  document.getElementById('cMsg').textContent = state.msg;
+  document.getElementById('cPledge').textContent = '📌 获奖附带条款：' + state.pledge;
+  document.getElementById('cFrom').textContent = state.from;
+  document.title = `${state.from}的微信红包`;
+}
+
+let audioCtx = null;
+function playTone(type){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    if(type === 'coin'){
+      o.type = 'sine'; o.frequency.setValueAtTime(980, now); o.frequency.exponentialRampToValueAtTime(1560, now + 0.14);
+      g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      o.start(now); o.stop(now + 0.26);
+    } else if(type === 'troll'){
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(420, now); o.frequency.linearRampToValueAtTime(190, now + 0.28);
+      g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      o.start(now); o.stop(now + 0.34);
+    } else if(type === 'stamp'){
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(523, now); o.frequency.setValueAtTime(659, now + 0.08); o.frequency.setValueAtTime(784, now + 0.16);
+      g.gain.setValueAtTime(0.16, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      o.start(now); o.stop(now + 0.4);
+    }
+  }catch(e){}
+}
+
+function openRedPacket(){
+  const btn = document.getElementById('openBtn');
+  const card = document.getElementById('stage1');
+  if(btn.classList.contains('spinning')) return;
+  btn.classList.add('spinning');
+  playTone('coin');
+  if(navigator.vibrate) navigator.vibrate(40);
+
+  setTimeout(()=>{ card.classList.add('splitting'); }, 350);
+  setTimeout(()=>{
+    card.classList.add('hidden');
+    const s2 = document.getElementById('stage2');
+    s2.classList.remove('hidden');
+    setTimeout(()=>{
+      playTone('troll');
+      if(navigator.vibrate) navigator.vibrate([50,40,80]);
+      s2.classList.add('glitch');
+      document.getElementById('glitchBanner').classList.add('show');
+      setTimeout(()=>{
+        s2.classList.add('hidden');
+        document.getElementById('stage3').classList.remove('hidden');
+        burstConfetti(42);
+      }, 1150);
+    }, 950);
+  }, 660);
+}
+
+function acceptAward(){
+  document.getElementById('redSeal').classList.add('stamped');
+  document.getElementById('acceptBtn').textContent = '✅ 已盖章认领 · 截图发群里！';
+  document.getElementById('dodgeBtn').classList.add('hidden');
+  document.getElementById('tauntTip').textContent = '识时务者为俊杰，已永久记入 2027 损友档案！';
+  playTone('stamp');
+  if(navigator.vibrate) navigator.vibrate(60);
+  burstConfetti(58);
+}
+
+function dodgeReject(){
+  dodgeCount++;
+  const btn = document.getElementById('dodgeBtn');
+  const dx = Math.round((Math.random() - 0.5) * 150);
+  const dy = Math.round((Math.random() - 0.5) * 60);
+  const scale = Math.max(0.72, 1 - dodgeCount * 0.06);
+  btn.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+  document.getElementById('tauntTip').textContent = TAUNTS[Math.min(dodgeCount - 1, TAUNTS.length - 1)];
+  playTone('troll');
+  if(navigator.vibrate) navigator.vibrate(25);
+}
+
+function burstConfetti(count){
+  const cv = document.getElementById('fxCanvas');
+  const ctx = cv.getContext('2d');
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  const colors = ['#F59E0B','#EF4444','#FDE047','#EC4899','#34D399'];
+  const ps = Array.from({length:count}, ()=>({
+    x: cv.width / 2 + (Math.random()-0.5)*110,
+    y: cv.height * 0.38,
+    vx: (Math.random()-0.5)*11, vy: -Math.random()*10 - 3,
+    w: 7 + Math.random()*5, h: 4 + Math.random()*4,
+    c: colors[Math.floor(Math.random()*colors.length)],
+    r: Math.random()*6, vr: (Math.random()-0.5)*0.25, life: 65
+  }));
+  let last = 0;
+  function tick(ts){
+    if(ts - last < 30){ requestAnimationFrame(tick); return; }
+    last = ts;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    let alive = false;
+    ps.forEach(p=>{
+      if(p.life <= 0) return;
+      alive = true;
+      p.x += p.vx; p.y += p.vy; p.vy += 0.38; p.r += p.vr; p.life--;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.fillStyle = p.c; ctx.globalAlpha = Math.min(1, p.life / 20);
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+    });
+    if(alive) requestAnimationFrame(tick);
+    else ctx.clearRect(0,0,cv.width,cv.height);
+  }
+  requestAnimationFrame(tick);
+}
+
+function savePoster(){
+  const c = document.createElement('canvas');
+  c.width = 750; c.height = 1040;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#6E1010'; ctx.fillRect(0,0,750,1040);
+  const bg = ctx.createLinearGradient(0,0,0,1040);
+  bg.addColorStop(0,'#FFFDF4'); bg.addColorStop(1,'#FDECC8');
+  ctx.fillStyle = bg; ctx.fillRect(32,32,686,976);
+  ctx.strokeStyle = '#C8922A'; ctx.lineWidth = 8; ctx.strokeRect(32,32,686,976);
+  ctx.strokeStyle = 'rgba(200,146,42,0.45)'; ctx.lineWidth = 3; ctx.strokeRect(48,48,654,944);
+
+  ctx.fillStyle = '#B91C1C'; ctx.textAlign = 'center';
+  ctx.font = 'bold 26px "PingFang SC",sans-serif';
+  ctx.fillText('🏆 损友联合会 · 2027 官方认证', 375, 122);
+  ctx.font = '900 54px "Songti SC","PingFang SC",serif';
+  ctx.fillText('年度光荣称号证书', 375, 200);
+  ctx.fillStyle = '#4B3220'; ctx.font = 'bold 34px "PingFang SC",sans-serif';
+  ctx.fillText(`兹授予 ${state.to} 同志`, 375, 304);
+  ctx.fillStyle = '#B91C1C'; ctx.font = '900 40px "PingFang SC",sans-serif';
+  wrapText(ctx, `「${state.title}」`, 375, 392, 590, 56);
+  ctx.fillStyle = '#3B1F0B'; ctx.font = '28px "PingFang SC",sans-serif';
+  wrapText(ctx, state.msg, 375, 540, 580, 46);
+  ctx.fillStyle = '#9A3412'; ctx.font = 'bold 26px "PingFang SC",sans-serif';
+  wrapText(ctx, '📌 附带条款：' + state.pledge, 375, 760, 580, 40);
+  ctx.fillStyle = '#78350F'; ctx.font = '26px "PingFang SC",sans-serif'; ctx.textAlign = 'right';
+  ctx.fillText(`颁奖人：${state.from}`, 654, 910);
+
+  ctx.save(); ctx.translate(576, 810); ctx.rotate(-0.25);
+  ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0,0,66,0,Math.PI*2); ctx.stroke();
+  ctx.fillStyle = '#DC2626'; ctx.textAlign = 'center'; ctx.font = '900 28px "PingFang SC",sans-serif';
+  ctx.fillText('含泪认领', 0, 10); ctx.restore();
+
+  const a = document.createElement('a');
+  a.href = c.toDataURL('image/png');
+  a.download = `2027整蛊证书_${state.to}.png`;
+  a.click();
+  showToast('荣誉证书已保存，快发到微信群！');
+}
+function wrapText(ctx, text, x, y, maxW, lh){
+  let line = '', cy = y;
+  for(const ch of text){
+    if(ctx.measureText(line + ch).width > maxW && line){ ctx.fillText(line, x, cy); line = ch; cy += lh; }
+    else line += ch;
+  }
+  if(line) ctx.fillText(line, x, cy);
+}
+
+function openSheet(){
+  document.getElementById('iTo').value = state.to;
+  document.getElementById('iFrom').value = state.from;
+  document.getElementById('iCover').value = state.cover;
+  document.getElementById('iTitle').value = state.title;
+  document.getElementById('iMsg').value = state.msg;
+  document.getElementById('iPledge').value = state.pledge;
+  document.getElementById('sheetMask').classList.add('open');
+}
+function closeSheet(){ document.getElementById('sheetMask').classList.remove('open'); }
+function applyPreset(idx){
+  const p = PRESETS[idx];
+  document.getElementById('iCover').value = p.cover;
+  document.getElementById('iTitle').value = p.title;
+  document.getElementById('iMsg').value = p.msg;
+  document.getElementById('iPledge').value = p.pledge;
+}
+function applyAndShare(){
+  state = {
+    to: document.getElementById('iTo').value.trim() || '铁子',
+    from: document.getElementById('iFrom').value.trim() || '你的损友',
+    cover: document.getElementById('iCover').value.trim() || '恭喜发财，大吉大利',
+    title: document.getElementById('iTitle').value.trim() || PRESETS[0].title,
+    msg: document.getElementById('iMsg').value.trim() || PRESETS[0].msg,
+    pledge: document.getElementById('iPledge').value.trim() || PRESETS[0].pledge
+  };
+  syncUI(); closeSheet(); shareLink();
+}
+function shareLink(){
+  const url = `${location.origin}${location.pathname}?c=${b64Encode(state)}`;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(()=>showToast('整蛊链接已复制！发微信直接骗点开')).catch(()=>fallbackCopy(url));
+  } else fallbackCopy(url);
+}
+function fallbackCopy(txt){
+  const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); showToast('整蛊链接已复制！快发给好友'); }catch(e){ showToast('请复制浏览器地址栏链接'); }
+  document.body.removeChild(ta);
+}
+function showToast(m){
+  const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show');
+  clearTimeout(window._t); window._t = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+init();
+</script>
+</body>
+</html>
