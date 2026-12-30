@@ -81,16 +81,15 @@ if errorlevel 1 (
   exit /b 1
 )
 
-set "CLEAN_URL=%REPO_URL%"
-if "%CLEAN_URL:~-4%"==".git" set "CLEAN_URL=%CLEAN_URL:~0,-4%"
-set "NETLIFY_URL=https://app.netlify.com/start/deploy?repository=%CLEAN_URL%"
+set "NETLIFY_URL=https://app.netlify.com/start"
 
 echo.
 echo ==================================================
 echo   GitHub 推送成功！
-echo   即将打开 Netlify 一键部署页：
+echo   仓库地址：%REPO_URL%
+echo   即将打开 Netlify 导入部署页：
 echo   %NETLIFY_URL%
-echo   （如果是私有仓库，可在 Netlify 点击 Import an existing project）
+echo   请选 Import an existing project -^> GitHub -^> 选择本仓库部署
 echo ==================================================
 start "" "%NETLIFY_URL%"
 pause
